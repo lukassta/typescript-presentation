@@ -25,6 +25,8 @@ body {
   display: flex;
   flex-direction: column;
   border-top: 0.4rem solid var(--muted);
+  /* A slide never scrolls sideways, even if something sticks out a little. */
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -214,9 +216,15 @@ samp.error::before {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* Content is centred anyway; the usual top padding only costs room for
+     tall examples and their tooltips. */
+  padding-top: 1rem;
 }
 
 .playground .result {
+  /* Explanation tooltips are positioned and sized against this row, which
+     always fits on screen (see .why-text). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -242,15 +250,15 @@ samp.error::before {
 
 /* The "?" next to a result; hovering it shows the explanation. */
 .why {
-  position: relative;
-  /* Results have no descenders, so their visual middle sits above the line's
-     middle; lift the circle to line up with the text. */
-  top: -0.25rem;
   display: flex;
   align-items: center;
 }
 
 .why-trigger {
+  /* Results have no descenders, so their visual middle sits above the line's
+     middle; lift the circle to line up with the text. */
+  position: relative;
+  top: -0.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -267,13 +275,17 @@ samp.error::before {
   cursor: help;
 }
 
+/* Positioned against the result row, not the "?": even while hidden it takes
+   up space, and anchored at the "?" it could stick out past the right edge
+   of smaller screens and make the page scroll sideways. */
 .why-text {
   position: absolute;
   top: calc(100% + 0.6rem);
-  left: -0.5rem;
+  left: 0;
   z-index: 2;
+  box-sizing: border-box; /* padding counts inside max-width */
   width: max-content;
-  max-width: min(50rem, 80vw);
+  max-width: min(50rem, 100%);
   padding: 0.7rem 1rem;
   border-radius: 8px;
   background: var(--fg);
@@ -287,7 +299,7 @@ samp.error::before {
 
 /* In the two-column layout the "?" is on the right, so open leftwards. */
 .examples .why-text {
-  right: -0.5rem;
+  right: 0;
   left: auto;
   max-width: min(40rem, 55vw);
 }
