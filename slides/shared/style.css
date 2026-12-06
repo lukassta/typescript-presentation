@@ -371,11 +371,6 @@ samp.error::before {
   color: var(--fg);
 }
 
-.hint {
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-
 .explain {
   font-size: 1.1rem;
 }
