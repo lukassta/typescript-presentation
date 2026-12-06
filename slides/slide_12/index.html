@@ -3,14 +3,65 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>12. Tipai | TypeScript</title>
+    <title>12. Lygybė | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
-    <main class="title">
-      <p>WTF JavaScript · 3 / 5</p>
-      <h1>Tipai</h1>
+    <main class="demo">
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] == []</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-21" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-21">Du masyvai yra du skirtingi objektai. <code>==</code> tikrina, ar tai tas pats objektas, o ne ar sutampa turinys.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] == ![]</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-22" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-22"><code>![]</code> yra <code>false</code> (masyvai laikomi teisingais). Tada <code>[]</code> → <code>""</code> → 0, o <code>false</code> → 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[0] == [0]</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-23" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-23">Tas pats: du skirtingi masyvai, nesvarbu, kad abiejuose yra 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[0] == ![0]</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-24" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-24"><code>![0]</code> irgi yra <code>false</code>, nes bet koks masyvas laikomas teisingu. <code>[0]</code> → <code>"0"</code> → 0, <code>false</code> → 0. Masyvas lygus savo paties neiginiui.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[1] == ![1]</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-25" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-25">Bet <code>[1]</code> → <code>"1"</code> → 1, o <code>![1]</code> vis tiek yra <code>false</code> → 0. Šįkart nelygu.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
     </main>
   </body>
 </html>

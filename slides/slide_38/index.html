@@ -3,25 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>38. Aiškūs tipai | TypeScript</title>
+    <title>38. Tipai yra NUOSTABŪS | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Aiškiai nurodyti tipai</h1>
-      <p>Tipas rašomas po dvitaškio. Kompiliatorius priverčia jo laikytis.</p>
-      <pre><code>let age: number = 25;
-let name: string = "Ada";
-let isAdmin: boolean = false;
-
-age = "dvidešimt šeši";</code></pre>
-      <samp class="error fragment" lang="en">Type 'string' is not assignable to type 'number'.</samp>
+      <h1>Tipai yra NUOSTABŪS</h1>
       <ul>
-        <li>Primityvieji tipai: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code></li>
-        <li><code>any</code>: „patikėk manimi“, išjungia tikrinimą. Venkite.</li>
-        <li><code>unknown</code>: „dar nežinau“, prieš naudojant būtina patikrinti</li>
+        <li class="fragment"><strong>Klaidos kompiliavimo metu</strong>, o ne 3 valandą nakties produkcinėje aplinkoje</li>
+        <li class="fragment"><strong>Automatinis užbaigimas</strong>: redaktorius žino, ką turi <code>user.</code></li>
+        <li class="fragment"><strong>Dokumentacija, kuri nepasensta</strong>: ją tikrina kompiliatorius</li>
+        <li class="fragment"><strong>Refaktorinimas be baimės</strong>: ką nors pervadinkite ir kompiliatorius ras kiekvieną panaudojimą</li>
       </ul>
+      <p class="fragment">„Airbnb“ įvertino, kad <strong>38 %</strong> jų klaidų būtų buvę galima išvengti naudojant TypeScript.
+        2017 m. viešų GitHub klaidų tyrimas nustatė apie <strong>15 %</strong>.</p>
+      <p class="fragment"><small>Bet kuriuo atveju tai daugybė klaidų, kurių niekada nepamatysite.</small></p>
     </main>
   </body>
 </html>

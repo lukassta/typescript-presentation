@@ -11,24 +11,17 @@
   <body class="part-js">
     <main class="demo">
       <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">function returnNotDefinedVal() {
-  if (false) {
-    var greeting = "labas";
-  }
-  return greeting;
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">function returnStatus() {
+  return
+  { ok: true };
 }
 
-try {
-  returnNotDefinedVal()
-  "No error"
-} catch (error) {
-  error
-}</textarea>
+returnStatus()</textarea>
         <div class="result fragment">
           <output aria-live="polite"></output>
           <span class="why">
-            <button type="button" class="why-trigger" aria-describedby="why-39" aria-label="Paaiškinimas">?</button>
-            <span class="why-text" role="tooltip" id="why-39"><code>var</code> deklaracijos iškeliamos į funkcijos pradžią (angl. <i>hoisting</i>): <code>greeting</code> egzistuoja, tik jam niekada nepriskiriama reikšmė. Jokios klaidos.</span>
+            <button type="button" class="why-trigger" aria-describedby="why-38" aria-label="Paaiškinimas">?</button>
+            <span class="why-text" role="tooltip" id="why-38">JavaScript automatiškai įterpia kabliataškį iškart po vienišo <code>return</code>. Iki objekto niekada nenueinama.</span>
           </span>
         </div>
       </figure>

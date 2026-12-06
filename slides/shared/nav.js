@@ -14,7 +14,7 @@
 // Keys are ignored while typing in a code editor; press Escape to leave it.
 
 (() => {
-  const TOTAL_SLIDES = 49;
+  const TOTAL_SLIDES = 53;
 
   const match = location.pathname.match(/slide_(\d+)\//);
   const current = match ? Number(match[1]) : 0; // 0 = title page

@@ -128,16 +128,31 @@ dd {
   color: var(--muted);
 }
 
-/* Compiler errors shown on the TypeScript slides. */
-samp.error {
-  display: block;
-  margin: -0.4rem 0 0.8rem;
-  color: var(--error);
-  font-size: 0.75rem;
+/* Compiler errors on the TypeScript slides, shown inline like in an editor:
+   a wavy red underline under the bad code and the message to the right. */
+.ts-error-line {
+  display: flex;
+  gap: 2rem;
+  align-items: baseline;
 }
 
-samp.error::before {
-  content: "✗ ";
+.ts-error {
+  text-decoration: underline wavy var(--error);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.25em;
+}
+
+.ts-error-message {
+  flex: 1;
+  min-width: 12rem;
+  color: var(--error);
+  font-size: 0.85em;
+  /* Long messages wrap instead of pushing the code block wider. */
+  white-space: normal;
+}
+
+.ts-error-message::before {
+  content: "// ";
 }
 
 /* Revealed one by one with the arrow keys (see nav.js). */
@@ -380,6 +395,92 @@ samp.error::before {
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   align-items: start;
+}
+
+/* "TypeScript is a superset of JavaScript" diagram: the JavaScript circle
+   sits inside the TypeScript circle and fills most of it, since TypeScript
+   adds types on top of JavaScript rather than a whole new language. The
+   TypeScript logo and label sit in the ring above the JavaScript circle. */
+.superset {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.superset-ts {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20rem;
+  height: 20rem;
+  padding-top: 0.6rem;
+  border: 0.2rem solid var(--ts);
+  border-radius: 50%;
+  background: rgb(49 120 198 / 0.08);
+}
+
+.superset-js {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 15rem;
+  height: 15rem;
+  margin-top: auto;
+  margin-bottom: 0.5rem;
+  border: 0.2rem solid var(--js);
+  border-radius: 50%;
+  background: rgb(240 219 79 / 0.25);
+}
+
+.superset img {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 5px;
+}
+
+.superset-js img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 6px;
+}
+
+.superset p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.superset-js p {
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+}
+
+.superset figcaption {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Big slide that opens a part of the talk: a large logo above a large name. */
+.part-title {
+  align-items: center;
+  padding-top: 0;
+}
+
+.part-title img {
+  width: 45vh;
+  height: 45vh;
+  margin-bottom: 4vh;
+  border-radius: 3vh;
+}
+
+.title.part-title h1 {
+  margin: 0;
+  font-size: 15vh;
+  line-height: 1;
 }
 
 /* Title slide */

@@ -3,20 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>47. Kortežai: dvi grąžinamos reikšmės | TypeScript</title>
+    <title>47. Kortežai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Kortežai: dvi grąžinamos reikšmės</h1>
-      <pre><code>// klasika: grąžinti du dalykus iš karto
-function divide(a: number, b: number): [quotient: number, remainder: number] {
-  return [Math.floor(a / b), a % b];
-}
+      <h1><i>Tuples</i></h1>
+      <p>Fiksuoto ilgio masyvas, kuriame kiekviena pozicija turi savo tipą.</p>
+      <pre><code>let point: [number, number] = [10, 20];
+let person: [name: string, age: number] = ["Ada", 36];
 
-const [quotient, remainder] = divide(17, 5);   // 3, 2</code></pre>
-      <p class="fragment">Išskaidymas (<i>destructuring</i>) išsaugo tipus: <code>quotient</code> ir <code>remainder</code> abu yra <code>number</code>.</p>
+<span class="ts-error-line"><span><span class="ts-error">person</span> = ["Ada", 36, true];</span><span class="ts-error-message" lang="en">Type '[string, number, boolean]' is not assignable to type '[name: string, age: number]'.</span></span></code></pre>
     </main>
   </body>
 </html>

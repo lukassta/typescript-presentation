@@ -7,21 +7,51 @@
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
     <script src="../shared/editor.js" defer></script>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
   </head>
   <body class="part-js">
     <main class="demo">
-      <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">"b" + "a" + + "a" + "a"</textarea>
-        <div class="result fragment">
-          <output aria-live="polite"></output>
-          <span class="why">
-            <button type="button" class="why-trigger" aria-describedby="why-12" aria-label="Paaiškinimas">?</button>
-            <span class="why-text" role="tooltip" id="why-12"><code>+"a"</code> bando paversti <code>"a"</code> skaičiumi, gauna <code>NaN</code>, kuris tada prijungiamas kaip tekstas.</span>
-          </span>
-        </div>
-      </figure>
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] + []</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-8" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-8">Abu masyvai paverčiami eilutėmis: <code>[]</code> tampa <code>""</code>, o <code>"" + ""</code> yra <code>""</code>.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">{} + {}</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-9" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-9">Eilutės pradžioje pirmasis <code>{}</code> yra tuščias kodo blokas, o ne objektas. Lieka <code>+{}</code>, o objektą pavertus skaičiumi gaunamas <code>NaN</code>. <small>(Chrome konsolė gali parodyti ką kita, nes kodą apgaubia skliaustais.)</small></span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] + {}</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-10" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-10">Čia <code>{}</code> jau yra objektas: <code>[]</code> tampa <code>""</code>, o <code>{}</code> tampa <code>"[object Object]"</code>.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">{} + []</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-11" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-11">Vėl kodo blokas eilutės pradžioje. Lieka <code>+[]</code>: <code>[]</code> → <code>""</code> → 0.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
     </main>
   </body>
 </html>

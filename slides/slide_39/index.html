@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>39. Išvesti tipai | TypeScript</title>
+    <title>39. Aiškūs tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Išvesti tipai</h1>
-      <p>Dažniausiai tipų rašyti visai nereikia. TypeScript juos išsiaiškina pati.</p>
-      <pre><code>let age = 25;             // number
-const name = "Ada";       // "Ada" (const niekada nepasikeičia)
-const scores = [90, 85];  // number[]
+      <h1>Aiškiai nurodyti tipai</h1>
+      <p>Tipas rašomas po dvitaškio. Kompiliatorius priverčia jo laikytis.</p>
+      <pre><code>let age: number = 25;
+let name: string = "Ada";
+let isAdmin: boolean = false;
 
-function double(x: number) {
-  return x * 2;           // grąžinamas tipas išvestas: number
-}
-
-age = "dvidešimt šeši";</code></pre>
-      <samp class="error fragment" lang="en">Type 'string' is not assignable to type 'number'.</samp>
-      <p class="fragment">Nykščio taisyklė: nurodykite funkcijų parametrų tipus, visa kita palikite tipų išvedimui.</p>
+<span class="ts-error-line"><span><span class="ts-error">age</span> = "dvidešimt šeši";</span><span class="ts-error-message" lang="en">Type 'string' is not assignable to type 'number'.</span></span></code></pre>
+      <ul>
+        <li>Primityvieji tipai: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code></li>
+        <li><code>any</code>: „patikėk manimi“, išjungia tikrinimą. Venkite.</li>
+        <li><code>unknown</code>: „dar nežinau“, prieš naudojant būtina patikrinti</li>
+      </ul>
     </main>
   </body>
 </html>

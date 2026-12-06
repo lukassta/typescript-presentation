@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>33. Tipai yra NUOSTABŪS | TypeScript</title>
+    <title>33. Kodėl tipai buvo nustumti į šalį | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
-  <body class="part-ts">
+  <body class="part-js">
     <main>
-      <h1>Tipai yra NUOSTABŪS</h1>
+      <h1>Kodėl tiesiog nenaudojome tipų?</h1>
+      <p>Dešimtojo dešimtmečio pabaigoje ir 2000-aisiais „tipai“ dažniausiai reiškė štai ką:</p>
+      <pre><code>ArrayList&lt;String&gt; names = new ArrayList&lt;String&gt;();
+Map&lt;String, List&lt;Integer&gt;&gt; scores = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
       <ul>
-        <li class="fragment"><strong>Klaidos kompiliavimo metu</strong>, o ne 3 valandą nakties produkcinėje aplinkoje</li>
-        <li class="fragment"><strong>Automatinis užbaigimas</strong>: redaktorius žino, ką turi <code>user.</code></li>
-        <li class="fragment"><strong>Dokumentacija, kuri nepasensta</strong>: ją tikrina kompiliatorius</li>
-        <li class="fragment"><strong>Refaktorinimas be baimės</strong>: ką nors pervadinkite ir kompiliatorius ras kiekvieną panaudojimą</li>
+        <li>Statiniai tipai (Java, C++) atrodė kaip ceremonija: daug rašymo, lėtas kompiliavimas.</li>
+        <li>Pagreitį turėjo dinaminės kalbos: Perl, PHP, Python, Ruby, JavaScript.</li>
+        <li>Išmanus tipų išvedimas egzistavo (ML, Haskell), bet darbe jo beveik niekas nenaudojo.</li>
       </ul>
-      <p class="fragment">„Airbnb“ įvertino, kad <strong>38 %</strong> jų klaidų būtų buvę galima išvengti naudojant TypeScript.
-        2017 m. viešų GitHub klaidų tyrimas nustatė apie <strong>15 %</strong>.</p>
-      <p class="fragment"><small>Bet kuriuo atveju tai daugybė klaidų, kurių niekada nepamatysite.</small></p>
+      <p class="fragment">Taigi internetą kūrė žmonės, laimingi, kad reikia rašyti <em>mažiau</em>. Paskui kodo bazės išaugo.</p>
     </main>
   </body>
 </html>
