@@ -207,6 +207,57 @@ samp.error::before {
   color: var(--muted);
 }
 
+/* Before a result is revealed it reads "→ ?", so the audience can guess.
+   The arrow key then swaps the "?" for the real answer (see nav.js). */
+.playground .result.fragment,
+.playground output.fragment {
+  visibility: visible;
+  opacity: 1;
+}
+
+.playground .result.fragment:not(.visible) > *,
+.playground output.fragment:not(.visible) > * {
+  display: none;
+}
+
+.playground .result.fragment:not(.visible)::before,
+.playground output.fragment:not(.visible)::before,
+.playground .result.fragment:not(.visible)::after,
+.playground output.fragment:not(.visible)::after {
+  font: bold 1.3rem/1.4 ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+.playground .result.fragment:not(.visible)::before,
+.playground output.fragment:not(.visible)::before {
+  content: "→";
+  /* One monospace space after the arrow, like the revealed "→ answer". */
+  margin-right: 1ch;
+  color: var(--muted);
+}
+
+/* .result is a flex row whose gap already separates items. */
+.playground .result.fragment:not(.visible)::before {
+  margin-right: calc(1ch - 1rem);
+}
+
+.playground .result.fragment:not(.visible)::after,
+.playground output.fragment:not(.visible)::after {
+  content: "?";
+  color: var(--fg);
+}
+
+/* The answer fades in when it replaces the "?". */
+.playground .result.fragment.visible > output,
+.playground output.fragment.visible > samp {
+  animation: reveal 0.25s;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
 .playground .value.error {
   color: var(--error);
 }
