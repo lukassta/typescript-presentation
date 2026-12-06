@@ -12,22 +12,22 @@
     <main class="demo">
       <div class="examples">
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0.1 + 0.2</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">parseInt(0.000005)</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-34" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-34">Šį kartą ne JavaScript kaltė: slankiojo kablelio skaičiai negali tiksliai saugoti 0,1. Taip elgiasi dauguma kalbų.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-36" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-36"><code>parseInt</code> nori eilutės. 0.000005 virsta <code>"0.000005"</code>, ir <code>parseInt</code> perskaito 0.</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0.1 + 0.2 === 0.3</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">parseInt(0.0000005)</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-35" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-35">Todėl skaičių su kableliu niekada nelyginkite su <code>===</code>.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-37" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-37">O dar mažesnis skaičius virsta <code>"5e-7"</code>. <code>parseInt</code> sustoja ties pirmu ne skaitmeniu ir perskaito 5.</span>
             </span>
           </div>
         </figure>

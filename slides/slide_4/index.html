@@ -6,11 +6,32 @@
     <title>4. Matematika su tekstu | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
-    <main class="title">
-      <p>WTF JavaScript · 1 / 5</p>
-      <h1>Matematika su tekstu</h1>
+    <main class="demo">
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">"5" + 3</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-1" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-1">Jei bent viena <code>+</code> pusė yra eilutė, <code>+</code> sujungia tekstą. 3 virsta <code>"3"</code>.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">"5" - 3</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-2" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-2"><code>-</code> reiškia tik atimtį, todėl <code>"5"</code> tyliai paverčiamas skaičiumi 5.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
     </main>
   </body>
 </html>

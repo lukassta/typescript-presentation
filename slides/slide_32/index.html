@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>32. Modernus JS vis dar… JS | TypeScript</title>
+    <title>32. Kodėl tipai buvo nustumti į šalį | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
-    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
     <main>
-      <h1>Modernus JS vis dar… JS</h1>
-      <p>Ką tai grąžins?</p>
-      <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const area = (width, height) =&gt; width * height;
-area(5)</textarea>
-        <output class="fragment" aria-live="polite"></output>
-      </figure>
-      <p class="explain fragment">Pamiršti argumentai tiesiog tampa <code>undefined</code>, o <code>5 * undefined</code> yra <code>NaN</code>.</p>
-      <p class="hint">Galima redaguoti: rezultatas atsinaujina rašant. Esc – išeiti iš redaktoriaus.</p>
+      <h1>Kodėl tiesiog nenaudojome tipų?</h1>
+      <p>Dešimtojo dešimtmečio pabaigoje ir 2000-aisiais „tipai“ dažniausiai reiškė štai ką:</p>
+      <pre><code>ArrayList&lt;String&gt; names = new ArrayList&lt;String&gt;();
+Map&lt;String, List&lt;Integer&gt;&gt; scores = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
+      <ul>
+        <li>Statiniai tipai (Java, C++) atrodė kaip ceremonija: daug rašymo, lėtas kompiliavimas.</li>
+        <li>Pagreitį turėjo dinaminės kalbos: Perl, PHP, Python, Ruby, JavaScript.</li>
+        <li>Išmanus tipų išvedimas egzistavo (ML, Haskell), bet darbe jo beveik niekas nenaudojo.</li>
+      </ul>
+      <p class="fragment">Taigi internetą kūrė žmonės, laimingi, kad reikia rašyti <em>mažiau</em>. Paskui kodo bazės išaugo.</p>
     </main>
   </body>
 </html>

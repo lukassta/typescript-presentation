@@ -3,39 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>29. JS modernėja | TypeScript</title>
+    <title>29. Modernus JS vis dar… JS | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
     <main>
-      <h1>JavaScript suauga</h1>
-      <div class="columns">
-        <div>
-          <ul>
-            <li><strong>2009, ES5:</strong> <code>"use strict"</code>, JSON, masyvų pagalbiniai metodai</li>
-            <li><strong>2015, ES6:</strong> didysis atnaujinimas
-              <ul>
-                <li><code>let</code> / <code>const</code></li>
-                <li>rodyklinės funkcijos, klasės, moduliai</li>
-                <li>pažadai (<i>promises</i>), šabloninės eilutės</li>
-              </ul>
-            </li>
-            <li><strong>2016+:</strong> nauja versija kasmet</li>
-            <li><strong>2017:</strong> <code>async</code> / <code>await</code></li>
-            <li><strong>2020:</strong> <code>?.</code> ir <code>??</code></li>
-          </ul>
-        </div>
-        <pre><code>// 2005
-var self = this;
-$.get("/users", function (data) {
-  self.render(data.users[0].name);
-});
-
-// šiandien
-const { users } = await fetch("/users").then((r) =&gt; r.json());
-render(users[0]?.name ?? "niekas");</code></pre>
-      </div>
+      <h1>Modernus JS vis dar… JS</h1>
+      <p>Ką tai grąžins?</p>
+      <figure class="playground">
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const user = { name: "Ada" };
+user.address.street</textarea>
+        <output class="fragment" aria-live="polite"></output>
+      </figure>
+      <p class="explain fragment">Trūkstami duomenys sprogsta tik tada, kai įvykdoma būtent ta eilutė. Tikėkimės, kad jūsų kompiuteryje.</p>
+      <p class="hint">Galima redaguoti: rezultatas atsinaujina rašant. Esc – išeiti iš redaktoriaus.</p>
     </main>
   </body>
 </html>

@@ -3,19 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>38. Kompiliatoriaus paleidimas | TypeScript</title>
+    <title>38. Aiškūs tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Kompiliatoriaus paleidimas</h1>
-      <pre><code>npm install --save-dev typescript
-npx tsc hello.ts      # šalia sukuria hello.js</code></pre>
+      <h1>Aiškiai nurodyti tipai</h1>
+      <p>Tipas rašomas po dvitaškio. Kompiliatorius priverčia jo laikytis.</p>
+      <pre><code>let age: number = 25;
+let name: string = "Ada";
+let isAdmin: boolean = false;
+
+age = "dvidešimt šeši";</code></pre>
+      <samp class="error fragment" lang="en">Type 'string' is not assignable to type 'number'.</samp>
       <ul>
-        <li class="fragment">Paketų rinkikliai, tokie kaip Vite, esbuild ir swc, tipus tiesiog <strong>pašalina</strong> jų netikrindami</li>
-        <li class="fragment">Naujesnės Node.js versijos gali tiesiogiai vykdyti <code>.ts</code> failus, irgi tiesiog pašalindamos tipus</li>
-        <li class="fragment">Tipus iš tikrųjų <strong>tikrina</strong> vis tiek <code>tsc</code> (arba jūsų redaktorius)</li>
+        <li>Primityvieji tipai: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code></li>
+        <li><code>any</code>: „patikėk manimi“, išjungia tikrinimą. Venkite.</li>
+        <li><code>unknown</code>: „dar nežinau“, prieš naudojant būtina patikrinti</li>
       </ul>
     </main>
   </body>

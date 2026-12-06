@@ -12,52 +12,42 @@
     <main class="demo">
       <div class="examples">
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false + false</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] + []</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-3" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-3">Loginės reikšmės virsta skaičiais: <code>false</code> yra 0, <code>true</code> yra 1. Taigi 0 + 0 = 0.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-8" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-8">Abu masyvai paverčiami eilutėmis: <code>[]</code> tampa <code>""</code>, o <code>"" + ""</code> yra <code>""</code>.</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false * true</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">{} + {}</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-4" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-4">Daugyba jas irgi paverčia skaičiais: 0 * 1 = 0.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-9" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-9">Eilutės pradžioje pirmasis <code>{}</code> yra tuščias kodo blokas, o ne objektas. Lieka <code>+{}</code>, o objektą pavertus skaičiumi gaunamas <code>NaN</code>. <small>(Chrome konsolė gali parodyti ką kita, nes kodą apgaubia skliaustais.)</small></span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false * false</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[] + {}</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-5" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-5">0 * 0 = 0. Kol kas viskas kaip matematikoje…</span>
+              <button type="button" class="why-trigger" aria-describedby="why-10" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-10">Čia <code>{}</code> jau yra objektas: <code>[]</code> tampa <code>""</code>, o <code>{}</code> tampa <code>"[object Object]"</code>.</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">true * false</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">{} + []</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-6" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-6">1 * 0 = 0.</span>
-            </span>
-          </div>
-        </figure>
-        <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">true + true</textarea>
-          <div class="result fragment">
-            <output aria-live="polite"></output>
-            <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-7" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-7">1 + 1 = 2. „Tiesa plius tiesa“ yra du, o ne „tiesa“.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-11" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-11">Vėl kodo blokas eilutės pradžioje. Lieka <code>+[]</code>: <code>[]</code> → <code>""</code> → 0.</span>
             </span>
           </div>
         </figure>

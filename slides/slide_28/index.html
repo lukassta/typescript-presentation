@@ -3,21 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>28. Kaip JS tapo populiari | TypeScript</title>
+    <title>28. Modernus JS vis dar… JS | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
     <main>
-      <h1>Tai kaip ji užkariavo pasaulį?</h1>
-      <ul class="timeline">
-        <li><time>1995+</time> <span>Tai buvo <strong>vienintelė</strong> kalba, kurią galėjo vykdyti kiekviena naršyklė. Jokios konkurencijos, jokio pasirinkimo.</span></li>
-        <li><time>2004</time> <span>Gmail, vėliau Google Maps (2005): tinklalapiai pradeda veikti kaip programos. Gimsta „AJAX“.</span></li>
-        <li><time>2006</time> <span>jQuery užglaisto naršyklių skirtumus. Netrukus ją naudoja beveik kiekviena svetainė.</span></li>
-        <li><time>2008</time> <span>Google V8 variklis padaro JavaScript greitą.</span></li>
-        <li><time>2009</time> <span>Node.js perkelia V8 į serverį. Dabar JavaScript yra visur.</span></li>
-      </ul>
-      <p class="fragment">Ji laimėjo ne todėl, kad buvo gera. Ji laimėjo, nes tiesiog <em>buvo</em>.</p>
+      <h1>Modernus JS vis dar… JS</h1>
+      <p>Gražesnė sintaksė, ta pati problema: niekas netikrina jūsų prielaidų, kol kodas nepaleistas.</p>
+      <figure class="playground">
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const user = { name: "Ada" };
+user.nmae</textarea>
+        <output class="fragment" aria-live="polite"></output>
+      </figure>
+      <p class="explain fragment">Rašybos klaida nėra klaida. Tiesiog gaunate <code>undefined</code> ir keliaujate toliau.</p>
+      <p class="hint">Galima redaguoti: rezultatas atsinaujina rašant. Esc – išeiti iš redaktoriaus.</p>
     </main>
   </body>
 </html>

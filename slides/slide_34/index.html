@@ -3,22 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>34. Kodėl tipai buvo nustumti į šalį | TypeScript</title>
+    <title>34. Susipažinkite: TypeScript | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
-  <body class="part-js">
+  <body class="part-ts">
     <main>
-      <h1>Kodėl tiesiog nenaudojome tipų?</h1>
-      <p>Dešimtojo dešimtmečio pabaigoje ir 2000-aisiais „tipai“ dažniausiai reiškė štai ką:</p>
-      <pre><code>ArrayList&lt;String&gt; names = new ArrayList&lt;String&gt;();
-Map&lt;String, List&lt;Integer&gt;&gt; scores = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
+      <h1>Susipažinkite: TypeScript</h1>
       <ul>
-        <li>Statiniai tipai (Java, C++) atrodė kaip ceremonija: daug rašymo, lėtas kompiliavimas.</li>
-        <li>Pagreitį turėjo dinaminės kalbos: Perl, PHP, Python, Ruby, JavaScript.</li>
-        <li>Išmanus tipų išvedimas egzistavo (ML, Haskell), bet darbe jo beveik niekas nenaudojo.</li>
+        <li>Sukūrė Microsoft, išleista <strong>2012 m. spalį</strong>, atvirojo kodo</li>
+        <li>Kūrėjas Andersas Hejlsbergas, anksčiau sukūręs Turbo Pascal, Delphi ir C#</li>
+        <li>JavaScript <strong>viršaibis</strong>: teisingas JS kodas (beveik visada) yra teisingas TS kodas</li>
+        <li>Prideda tipus, o kompiliuojant juos vėl pašalina</li>
       </ul>
-      <p class="fragment">Taigi internetą kūrė žmonės, laimingi, kad reikia rašyti <em>mažiau</em>. Paskui kodo bazės išaugo.</p>
+      <pre><code>// JavaScript
+function greet(name) { return "Labas, " + name; }
+
+// TypeScript: tas pats, tik su viena anotacija
+function greet(name: string) { return "Labas, " + name; }</code></pre>
+      <p class="fragment">Šiandien tai viena populiariausių kalbų GitHub platformoje.</p>
     </main>
   </body>
 </html>

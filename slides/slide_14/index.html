@@ -12,22 +12,22 @@
     <main class="demo">
       <div class="examples">
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">typeof null</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">typeof NaN</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-26" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-26">Klaida iš pačios pirmosios 1995 m. versijos. Ją ištaisius sugriūtų internetas, todėl ji liks amžinai.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-28" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-28"><code>NaN</code> reiškia „Not a Number“ (ne skaičius). Ir tai yra skaičius.</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null instanceof Object</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">NaN === NaN</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-27" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-27">…nors <code>typeof</code> ką tik pasakė, kad tai objektas.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-29" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-29"><code>NaN</code> nelygus niekam, net sau pačiam. Naudokite <code>Number.isNaN()</code>.</span>
             </span>
           </div>
         </figure>

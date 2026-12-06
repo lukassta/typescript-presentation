@@ -11,13 +11,13 @@
   <body class="part-js">
     <main>
       <h1>Modernus JS vis dar… JS</h1>
-      <p>Gražesnė sintaksė, ta pati problema: niekas netikrina jūsų prielaidų, kol kodas nepaleistas.</p>
+      <p>Ką tai grąžins?</p>
       <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const user = { name: "Ada" };
-user.nmae</textarea>
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const area = (width, height) =&gt; width * height;
+area(5)</textarea>
         <output class="fragment" aria-live="polite"></output>
       </figure>
-      <p class="explain fragment">Rašybos klaida nėra klaida. Tiesiog gaunate <code>undefined</code> ir keliaujate toliau.</p>
+      <p class="explain fragment">Pamiršti argumentai tiesiog tampa <code>undefined</code>, o <code>5 * undefined</code> yra <code>NaN</code>.</p>
       <p class="hint">Galima redaguoti: rezultatas atsinaujina rašant. Esc – išeiti iš redaktoriaus.</p>
     </main>
   </body>

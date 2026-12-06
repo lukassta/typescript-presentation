@@ -6,11 +6,42 @@
     <title>9. Lygybė | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
-    <main class="title">
-      <p>WTF JavaScript · 2 / 5</p>
-      <h1>Lygybė</h1>
+    <main class="demo">
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0 == ""</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-13" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-13"><code>==</code> pirmiausia konvertuoja abi puses: <code>""</code> tampa 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0 == "0"</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-14" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-14"><code>"0"</code> irgi tampa 0. Kol kas viskas nuoseklu…</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">"" == "0"</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-15" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-15">Dvi eilutės lyginamos kaip eilutės, be konvertavimo. Taigi <code>==</code> net nėra tranzityvus.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
     </main>
   </body>
 </html>

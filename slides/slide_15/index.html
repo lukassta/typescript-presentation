@@ -10,28 +10,16 @@
   </head>
   <body class="part-js">
     <main class="demo">
-      <div class="examples">
-        <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">typeof NaN</textarea>
-          <div class="result fragment">
-            <output aria-live="polite"></output>
-            <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-28" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-28"><code>NaN</code> reiškia „Not a Number“ (ne skaičius). Ir tai yra skaičius.</span>
-            </span>
-          </div>
-        </figure>
-        <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">NaN === NaN</textarea>
-          <div class="result fragment">
-            <output aria-live="polite"></output>
-            <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-29" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-29"><code>NaN</code> nelygus niekam, net sau pačiam. Naudokite <code>Number.isNaN()</code>.</span>
-            </span>
-          </div>
-        </figure>
-      </div>
+      <figure class="playground">
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">typeof []</textarea>
+        <div class="result fragment">
+          <output aria-live="polite"></output>
+          <span class="why">
+            <button type="button" class="why-trigger" aria-describedby="why-30" aria-label="Paaiškinimas">?</button>
+            <span class="why-text" role="tooltip" id="why-30">Masyvai irgi yra objektai. Naudokite <code>Array.isArray()</code>.</span>
+          </span>
+        </div>
+      </figure>
     </main>
   </body>
 </html>

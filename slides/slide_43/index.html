@@ -3,22 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>43. Konkrečių reikšmių jungtiniai tipai | TypeScript</title>
+    <title>43. Funkcijos: neprivalomi ir numatytieji parametrai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Konkrečių reikšmių jungtiniai tipai</h1>
-      <p>Jungtinis tipas gali išvardyti ir konkrečias leidžiamas reikšmes.</p>
-      <pre><code>type Direction = "left" | "right";
+      <h1>Funkcijos: neprivalomi ir numatytieji parametrai</h1>
+      <pre><code>function greet(name: string, greeting = "Labas", punctuation?: string): void {
+  console.log(`${greeting}, ${name}${punctuation ?? "!"}`);
+}
 
-function move(direction: Direction) { /* ... */ }
+greet("Ada");                 // Labas, Ada!
+greet("Ada", "Sveika", "?");  // Sveika, Ada?
 
-move("left");
-move("up");</code></pre>
-      <samp class="error fragment" lang="en">Argument of type '"up"' is not assignable to parameter of type 'Direction'.</samp>
-      <p class="fragment"><small>Ši prezentacija irgi priima tik <code>"left" | "right"</code>.</small></p>
+// funkcijos tipas
+const multiply: (a: number, b: number) =&gt; number = (a, b) =&gt; a * b;</code></pre>
+      <ul>
+        <li>Numatytoji reikšmė (<code>greeting = "Labas"</code>) pati nustato parametro tipą</li>
+        <li><code>?</code> žymi neprivalomą parametrą</li>
+        <li><code>void</code>: funkcija negrąžina nieko naudingo</li>
+      </ul>
     </main>
   </body>
 </html>

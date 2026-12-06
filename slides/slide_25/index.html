@@ -11,18 +11,16 @@
   <body class="part-js">
     <main class="demo">
       <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">(function () {
-  return
-  { ok: true };
-})()</textarea>
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">["1", "7", "11"].map(parseInt)</textarea>
         <div class="result fragment">
           <output aria-live="polite"></output>
           <span class="why">
             <button type="button" class="why-trigger" aria-describedby="why-40" aria-label="Paaiškinimas">?</button>
-            <span class="why-text" role="tooltip" id="why-40">JavaScript automatiškai įterpia kabliataškį iškart po vienišo <code>return</code>. Iki objekto niekada nenueinama.</span>
+            <span class="why-text" role="tooltip" id="why-40"><code>map</code> perduoda <code>(reikšmė, indeksas)</code>, o antrasis <code>parseInt</code> argumentas yra skaičiavimo sistemos pagrindas: <code>parseInt("7", 1)</code> yra <code>NaN</code>, <code>parseInt("11", 2)</code> yra 3.</span>
           </span>
         </div>
       </figure>
+      <p class="fragment">Kabliataškių įterpimas, iškėlimas, neprivalomi argumentai: techniškai tai ne klaidos, o savybės.</p>
     </main>
   </body>
 </html>

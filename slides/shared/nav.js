@@ -3,7 +3,10 @@
 // Keyboard-only navigation between slides.
 // Next: ArrowRight / ArrowDown / PageDown / Space
 // Previous: ArrowLeft / ArrowUp / PageUp
-// Home / End jump to the first / last slide.
+// Home / End jump to the title page / last slide.
+//
+// The title page is the repository's root index.html. It counts as "slide 0":
+// it is not included in TOTAL_SLIDES and shows no slide counter.
 //
 // Elements with class "fragment" are revealed one at a time before moving on
 // to the next slide. Going back to a slide opens it with every fragment shown.
@@ -11,10 +14,10 @@
 // Keys are ignored while typing in a code editor; press Escape to leave it.
 
 (() => {
-  const TOTAL_SLIDES = 51;
+  const TOTAL_SLIDES = 49;
 
   const match = location.pathname.match(/slide_(\d+)\//);
-  const current = match ? Number(match[1]) : 1;
+  const current = match ? Number(match[1]) : 0; // 0 = title page
 
   const fragments = [...document.querySelectorAll(".fragment")];
   let revealed = location.hash === "#end" ? fragments.length : 0;
@@ -25,9 +28,16 @@
     });
   };
 
+  // Slide pages live in slides/slide_N/, the title page two levels up.
+  const urlOf = (slide) => {
+    if (slide === 0) return "../../index.html";
+    if (current === 0) return `slides/slide_${slide}/index.html`;
+    return `../slide_${slide}/index.html`;
+  };
+
   const goTo = (slide, showAll = false) => {
-    if (slide < 1 || slide > TOTAL_SLIDES || slide === current) return;
-    location.href = `../slide_${slide}/index.html${showAll ? "#end" : ""}`;
+    if (slide < 0 || slide > TOTAL_SLIDES || slide === current) return;
+    location.href = urlOf(slide) + (showAll && slide !== 0 ? "#end" : "");
   };
 
   const next = () => {
@@ -79,7 +89,7 @@
         previous();
         break;
       case "Home":
-        goTo(1);
+        goTo(0);
         break;
       case "End":
         goTo(TOTAL_SLIDES, true);
@@ -90,11 +100,13 @@
     event.preventDefault();
   });
 
-  const footer = document.createElement("footer");
-  const counter = document.createElement("p");
-  counter.textContent = `${current} / ${TOTAL_SLIDES}`;
-  footer.append(counter);
-  document.body.append(footer);
+  if (current > 0) {
+    const footer = document.createElement("footer");
+    const counter = document.createElement("p");
+    counter.textContent = `${current} / ${TOTAL_SLIDES}`;
+    footer.append(counter);
+    document.body.append(footer);
+  }
 
   render();
 })();
