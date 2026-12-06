@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>21. Skaičiai ir masyvai | TypeScript</title>
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
+  </head>
+  <body class="part-js">
+    <main class="demo">
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0.1 + 0.2</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-34" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-34">Šį kartą ne JavaScript kaltė: slankiojo kablelio skaičiai negali tiksliai saugoti 0,1. Taip elgiasi dauguma kalbų.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0.1 + 0.2 === 0.3</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-35" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-35">Todėl skaičių su kableliu niekada nelyginkite su <code>===</code>.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
+    </main>
+  </body>
+</html>

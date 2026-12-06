@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>6. Matematika su tekstu | TypeScript</title>
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
+  </head>
+  <body class="part-js">
+    <main class="demo">
+      <div class="examples">
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false + false</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-3" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-3">Loginės reikšmės virsta skaičiais: <code>false</code> yra 0, <code>true</code> yra 1. Taigi 0 + 0 = 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false * true</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-4" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-4">Daugyba jas irgi paverčia skaičiais: 0 * 1 = 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">false * false</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-5" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-5">0 * 0 = 0. Kol kas viskas kaip matematikoje…</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">true * false</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-6" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-6">1 * 0 = 0.</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="playground">
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">true + true</textarea>
+          <div class="result fragment">
+            <output aria-live="polite"></output>
+            <span class="why">
+              <button type="button" class="why-trigger" aria-describedby="why-7" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-7">1 + 1 = 2. „Tiesa plius tiesa“ yra du, o ne „tiesa“.</span>
+            </span>
+          </div>
+        </figure>
+      </div>
+    </main>
+  </body>
+</html>

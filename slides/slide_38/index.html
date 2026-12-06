@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>38. Kompiliatoriaus paleidimas | TypeScript</title>
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../shared/nav.js" defer></script>
+  </head>
+  <body class="part-ts">
+    <main>
+      <h1>Kompiliatoriaus paleidimas</h1>
+      <pre><code>npm install --save-dev typescript
+npx tsc hello.ts      # šalia sukuria hello.js</code></pre>
+      <ul>
+        <li class="fragment">Paketų rinkikliai, tokie kaip Vite, esbuild ir swc, tipus tiesiog <strong>pašalina</strong> jų netikrindami</li>
+        <li class="fragment">Naujesnės Node.js versijos gali tiesiogiai vykdyti <code>.ts</code> failus, irgi tiesiog pašalindamos tipus</li>
+        <li class="fragment">Tipus iš tikrųjų <strong>tikrina</strong> vis tiek <code>tsc</code> (arba jūsų redaktorius)</li>
+      </ul>
+    </main>
+  </body>
+</html>
