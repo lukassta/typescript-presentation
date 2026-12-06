@@ -1,0 +1,79 @@
+/* Slide 8: a giant banana drops in when the "baNaNas" result is revealed. */
+
+.banana {
+  position: fixed;
+  right: 3vw;
+  /* The photo has ~13% transparent padding at the bottom; sink it so the
+     banana itself lands near the bottom edge. */
+  bottom: -5vh;
+  z-index: 10;
+  width: 70vh;
+  pointer-events: none;
+  /* Parked above the screen until the result is revealed. */
+  transform: translateY(-130vh) rotate(-35deg);
+}
+
+.banana.dropped {
+  animation: banana-drop 1.3s forwards;
+}
+
+@keyframes banana-drop {
+  0% {
+    transform: translateY(-130vh) rotate(-35deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1); /* falling: speed up */
+  }
+  50% {
+    transform: translateY(0) rotate(8deg);
+    animation-timing-function: cubic-bezier(0, 0, 0.5, 1); /* bounce up: slow down */
+  }
+  66% {
+    transform: translateY(-12vh) rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+  }
+  80% {
+    transform: translateY(0) rotate(4deg);
+    animation-timing-function: cubic-bezier(0, 0, 0.5, 1);
+  }
+  90% {
+    transform: translateY(-3vh) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* The slide shakes when the banana first hits the ground. */
+main.impact {
+  animation: impact 0.35s 0.65s;
+}
+
+@keyframes impact {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6px, 4px);
+  }
+  40% {
+    transform: translate(5px, -3px);
+  }
+  60% {
+    transform: translate(-3px, 2px);
+  }
+  80% {
+    transform: translate(2px, -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banana.dropped {
+    animation: none;
+    transform: none;
+  }
+
+  main.impact {
+    animation: none;
+  }
+}
