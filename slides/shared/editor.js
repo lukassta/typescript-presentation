@@ -189,4 +189,10 @@
     autosize(textarea);
     execute();
   }
+
+  // Heights depend on the width (long lines wrap), so re-measure when the
+  // window changes size, e.g. when the browser goes fullscreen.
+  window.addEventListener("resize", () => {
+    document.querySelectorAll(".playground textarea").forEach(autosize);
+  });
 })();
