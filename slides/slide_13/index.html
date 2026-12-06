@@ -17,7 +17,7 @@
             <output aria-live="polite"></output>
             <span class="why">
               <button type="button" class="why-trigger" aria-describedby="why-26" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-26">Klaida iš pačios pirmosios 1995 m. versijos. Ją ištaisius sugriūtų internetas, todėl ji liks amžinai.</span>
+              <span class="why-text" role="tooltip" id="why-26"><code>null</code> reiškia „jokios reikšmės“, bet <code>typeof</code> sako, kad tai objektas.</span>
             </span>
           </div>
         </figure>
@@ -32,6 +32,7 @@
           </div>
         </figure>
       </div>
+      <p class="fragment"><code>typeof null === "object"</code> yra klaida iš pačios pirmosios 1995 m. JS versijos.</p>
     </main>
   </body>
 </html>
