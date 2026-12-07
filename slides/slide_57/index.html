@@ -3,27 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>57. Enum | TypeScript</title>
+    <title>57. Sankirtos tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><i>Enum</i></h1>
-      <p><i>Enum</i> tai pavadintų konstantų rinkinys: vietoj „magiškų“ reikšmių rašome prasmingus pavadinimus.</p>
-      <div>
-        <pre><code>enum Direction {
-Up,      // 0
-Down,    // 1
-Left,    // 2
-Right,   // 3
-}
+      <h1>Sankirtos tipai</h1>
+      <p><code>&amp;</code> – „IR“: reikšmė turi atitikti visus tipus iš karto.</p>
+      <pre><code>type HasName = { name: string };
+type HasAge = { age: number };
 
-let move: Direction = Direction.Left;
-move = Direction.Up;     // gerai
-<span class="ts-error-line"><span>move = <span class="ts-error">"Up"</span>;</span><span class="ts-error-message" lang="en">Type '"Up"' is not assignable to type 'Direction'.</span></span></code></pre>
-        Skaitiniai <i>enum</i> numeruojami automatiškai nuo 0
-      </div>
+type Person = HasName &amp; HasAge;      // turi ir name, ir age
+
+const ada: Person = { name: "Ada", age: 36 };
+<span class="ts-error-line"><span>const <span class="ts-error">linus</span>: Person = { name: "Linus" };</span><span class="ts-error-message" lang="en">Property 'age' is missing in type '{ name: string; }' but required in type 'HasAge'.</span></span></code></pre>
     </main>
   </body>
 </html>

@@ -3,28 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>56. Type literals | TypeScript</title>
+    <title>56. Susiaurinimas: išskiriamosios sąjungos | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><i>Type literals</i></h1>
-      <p><i>Type literal</i> yra konkreti reikšmė.</p>
-      <pre><code>type grootSays = "I am Groot";
+      <h1>Susiaurinimas: išskiriamosios sąjungos</h1>
+      <p>Bendra savybė su skirtingomis reikšmėmis pasako, kuris tai variantas.</p>
+      <pre><code>type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "square"; side: number };
 
-grootSays = "I am Groot";
-<span class="ts-error-line"><span>grootSays = <span class="ts-error">"Hi"</span>;</span><span class="ts-error-message" lang="en">Argument of type '"Hi"' is not assignable to parameter of type 'grootSays'.</span></span></code></pre>
-
-</code></pre>
-
-      <p>Panaudojus <i>union of literals</i>, gaunamas leistinų reikšmių sąrašas.</p>
-      <pre><code>type danishGrade = -3 | 0 | 2 | 4 | 7 | 10 | 12;
-
-function gradeWork(direction: danishGrade) { /* ... */ }
-
-gradeWork(10);
-<span class="ts-error-line"><span>gradeWork(<span class="ts-error">9</span>);</span><span class="ts-error-message" lang="en">Argument of type '9' is not assignable to parameter of type 'danishGrade'.</span></span></code></pre>
+function area(shape: Shape) {
+  if (shape.kind === "circle") {
+    return Math.PI * shape.radius ** 2;   // čia shape yra apskritimas
+  }
+  return shape.side ** 2;                  // čia shape yra kvadratas
+}</code></pre>
     </main>
   </body>
 </html>

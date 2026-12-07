@@ -3,24 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>60. Susiaurinimas: išskiriamosios sąjungos | TypeScript</title>
+    <title>60. Enum ar union of literals | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Susiaurinimas: išskiriamosios sąjungos</h1>
-      <p>Bendra savybė su skirtingomis reikšmėmis pasako, kuris tai variantas.</p>
-      <pre><code>type Shape =
-  | { kind: "circle"; radius: number }
-  | { kind: "square"; side: number };
+      <h1><i>Enum</i> ar <i>union of literals</i>?</h1>
+      <div class="columns">
+        <div>
+          <pre><code>enum Role {
+  Admin,
+  User,
+}
 
-function area(shape: Shape) {
-  if (shape.kind === "circle") {
-    return Math.PI * shape.radius ** 2;   // čia shape yra apskritimas
-  }
-  return shape.side ** 2;                  // čia shape yra kvadratas
-}</code></pre>
+let role: Role = Role.Admin;</code></pre>
+            <code>enum</code> sukuria tikrą JavaScript objektą, kuris lieka sukompiliuotame kode
+        </div>
+        <div>
+          <pre><code>type Status = "active" | "banned";
+
+let status: Status = "active";</code></pre>
+            <i>Union of literals</i> kompiliuojant išnyksta, jos vietoje lieka paprastos eilutės
+        </div>
+      </div>
+
+      <br><br>
+
+      <p>Šiais laikais dažniau rekomenduojama naudoti <i>union of literals</i>: paprasčiau apsirašo ir geriau veikia su tipų šalinimu (pvz., Node.js)</p>
     </main>
   </body>
 </html>
