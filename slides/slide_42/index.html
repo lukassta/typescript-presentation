@@ -10,13 +10,15 @@
   <body class="part-ts">
     <main>
       <h1><i>Special types</i></h1>
-      <pre><code>let value: any = 4;
-value.toUpperCase()();       // jokios klaidos: any išjungia tikrinimą</code></pre>
 
       <code>any</code>: tipavimas išjungiamas (tipas gali būti bet kas, todėl jo praktiškai nėra)
-
       <br><br>
+      <pre><code>let value: any = 4;
+value.toUpperCase();       // klaidos nėra: any išjungia tikrinimą</code></pre>
 
+
+      <code>unknown</code>: saugus <code>any</code>, prieš naudojant būtina patikrinti tipą
+      <br><br>
       <pre><code>let value: unknown = "labas";
 
 <span class="ts-error-line">
@@ -24,11 +26,9 @@ value.toUpperCase()();       // jokios klaidos: any išjungia tikrinimą</code><
   <span class="ts-error-message" lang="en">
     'value' is of type 'unknown'.
   </span>
-</span>
-if (typeof value === "string") {
+</span>if (typeof value === "string") {
   value.toUpperCase(); // gerai: patikrinus value jau yra string
 }</code></pre>
-      <code>unknown</code>: saugus <code>any</code>, prieš naudojant būtina patikrinti tipą
     </main>
   </body>
 </html>
