@@ -540,6 +540,12 @@ dd {
   color: var(--muted);
 }
 
+/* How-to-use note on the title page, set apart from the name. */
+.title .title-note {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
 .timeline {
   padding: 0;
   list-style: none;
