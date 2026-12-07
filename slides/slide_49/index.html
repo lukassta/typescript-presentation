@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>49. Bendriniai tipai | TypeScript</title>
+    <title>49. Kortežai: dvi grąžinamos reikšmės | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Bendriniai tipai (<i>generics</i>)</h1>
-      <p>Tipai su parametrais: parašote vieną kartą, o tipai išlieka, kad ir kas būtų perduota.</p>
-      <pre><code>function first&lt;T&gt;(items: T[]): T | undefined {
-  return items[0];
+      <h1>Kortežai: dvi grąžinamos reikšmės</h1>
+      <pre><code>// klasika: grąžinti du dalykus iš karto
+function divide(a: number, b: number): [quotient: number, remainder: number] {
+  return [Math.floor(a / b), a % b];
 }
 
-const n = first([1, 2, 3]);        // number | undefined
-const s = first(["a", "b"]);       // string | undefined</code></pre>
-      <p class="fragment">Bendrinius tipus jau naudojate: <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>.</p>
+const [quotient, remainder] = divide(17, 5);   // 3, 2</code></pre>
+      <p class="fragment">Išskaidymas (<i>destructuring</i>) išsaugo tipus: <code>quotient</code> ir <code>remainder</code> abu yra <code>number</code>.</p>
     </main>
   </body>
 </html>

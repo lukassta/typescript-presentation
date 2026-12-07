@@ -483,6 +483,33 @@ dd {
   line-height: 1;
 }
 
+/* "Kaip atsirado TypeScript": a portrait photo next to the company logo and facts. */
+.creator {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.creator figure img {
+  display: block;
+  height: 55vh;
+  border-radius: 12px;
+}
+
+.creator figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* The logo file has wide transparent margins; the negative margins trim them
+   so the visible logo is about 10rem wide. */
+.creator .company-logo {
+  display: block;
+  width: 13.9rem;
+  margin: -2.9rem -1.95rem -1.9rem;
+}
+
 /* Title slide */
 .title {
   display: flex;

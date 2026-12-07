@@ -3,21 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>42. Konkrečių reikšmių jungtiniai tipai | TypeScript</title>
+    <title>42. Jungtiniai tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Konkrečių reikšmių jungtiniai tipai</h1>
-      <p>Jungtinis tipas gali išvardyti ir konkrečias leidžiamas reikšmes.</p>
-      <pre><code>type Direction = "left" | "right";
+      <h1>Jungtiniai tipai</h1>
+      <p>„Tas ARBA anas“. Kartu su <code>typeof</code> patikrinimu TypeScript pati susiaurina tipą.</p>
+      <pre><code>function formatId(id: number | string) {
+  if (typeof id === "number") {
+    return id.toFixed(0);     // čia id yra number
+  }
+  return id.toUpperCase();    // čia id yra string
+}
 
-function move(direction: Direction) { /* ... */ }
-
-move("left");
-<span class="ts-error-line"><span>move(<span class="ts-error">"up"</span>);</span><span class="ts-error-message" lang="en">Argument of type '"up"' is not assignable to parameter of type 'Direction'.</span></span></code></pre>
-      <p class="fragment"><small>Ši prezentacija irgi priima tik <code>"left" | "right"</code>.</small></p>
+formatId(42);       // "42"
+formatId("ab-1");   // "AB-1"</code></pre>
     </main>
   </body>
 </html>

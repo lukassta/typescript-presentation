@@ -3,14 +3,37 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>37. Tipai | TypeScript</title>
+    <title>37. TypeScript – JavaScript viršaibis | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
-    <main class="title">
-      <p>TypeScript</p>
-      <h1>Tipai</h1>
+    <main>
+      <h1>TypeScript tai JavaScript praplėtimas</h1>
+      <div class="columns">
+        <figure class="superset">
+          <div class="superset-ts">
+            <img src="../../assets/typescript_logo.png" alt="TypeScript logotipas">
+            <p>TypeScript</p>
+            <div class="superset-js">
+              <img src="../../assets/javascript_logo.png" alt="JavaScript logotipas">
+              <p>JavaScript</p>
+            </div>
+          </div>
+        </figure>
+        <div>
+          <ul>
+            <li> TypeScript (beveik visada) priims JavaScript kodą </li>
+            <li>TypeScript prideda tipus, o kompiliuojant juos vėl pašalina</li>
+            <li class="fragment">Pereiti galima palaipsniui: pervadinkite <code>.js</code> į <code>.ts</code> ir pridėkite tipus ten, kur jų reikia</li>
+          </ul>
+          <pre><code>// JavaScript
+function greet(name) { return "Labas, " + name; }
+
+// TypeScript: tas pats, tik su viena anotacija
+function greet(name: string) { return "Labas, " + name; }</code></pre>
+        </div>
+      </div>
     </main>
   </body>
 </html>

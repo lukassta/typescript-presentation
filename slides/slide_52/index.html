@@ -3,20 +3,32 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>52. Kompiliatoriaus paleidimas | TypeScript</title>
+    <title>52. TS yra kompiliatorius | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Kompiliatoriaus paleidimas</h1>
-      <pre><code>npm install --save-dev typescript
-npx tsc hello.ts      # šalia sukuria hello.js</code></pre>
-      <ul>
-        <li class="fragment">Paketų rinkikliai, tokie kaip Vite, esbuild ir swc, tipus tiesiog <strong>pašalina</strong> jų netikrindami</li>
-        <li class="fragment">Naujesnės Node.js versijos gali tiesiogiai vykdyti <code>.ts</code> failus, irgi tiesiog pašalindamos tipus</li>
-        <li class="fragment">Tipus iš tikrųjų <strong>tikrina</strong> vis tiek <code>tsc</code> (arba jūsų redaktorius)</li>
-      </ul>
+      <h1>TypeScript yra kompiliatorius</h1>
+      <p><code>tsc</code> patikrina tipus ir sugeneruoja paprastą JavaScript. Naršyklė tipų niekada nemato.</p>
+      <div class="columns">
+        <figure>
+          <figcaption>hello.ts</figcaption>
+          <pre><code>function add(a: number, b: number): number {
+  return a + b;
+}
+
+<span class="ts-error-line"><span>add(1, <span class="ts-error">"2"</span>);</span><span class="ts-error-message" lang="en">Argument of type 'string' is not assignable to parameter of type 'number'.</span></span></code></pre>
+        </figure>
+        <figure class="fragment">
+          <figcaption>hello.js</figcaption>
+          <pre><code>function add(a, b) {
+  return a + b;
+}
+
+add(1, "2");</code></pre>
+        </figure>
+      </div>
     </main>
   </body>
 </html>
