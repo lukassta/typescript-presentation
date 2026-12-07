@@ -3,24 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>56. Susiaurinimas: išskiriamosios sąjungos | TypeScript</title>
+    <title>56. Susiaurinimas: discriminated unions | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Susiaurinimas: išskiriamosios sąjungos</h1>
-      <p>Bendra savybė su skirtingomis reikšmėmis pasako, kuris tai variantas.</p>
-      <pre><code>type Shape =
-  | { kind: "circle"; radius: number }
-  | { kind: "square"; side: number };
+      <h1>Susiaurinimas: <i>discriminated unions</i></h1>
+      <p>Tai, kas yra visuose <i>unions</i> tipuose (pvz., <code>area()</code>), galima naudoti iškart. Kitkam reikia susiaurinti, pvz., pagal bendrą savybę <code>kind</code>.</p>
+      <pre><code>type Circle = { kind: "circle"; radius: number; area(): number };
+type Square = { kind: "square"; side: number; area(): number };
 
-function area(shape: Shape) {
-  if (shape.kind === "circle") {
-    return Math.PI * shape.radius ** 2;   // čia shape yra apskritimas
-  }
-  return shape.side ** 2;                  // čia shape yra kvadratas
-}</code></pre>
+const shape: Circle | Square = {
+  kind: "square",
+  side: 5,
+  area() { return this.side * this.side; },
+};
+
+shape.area();
+<span class="ts-error-line"><span>shape.<span class="ts-error">side</span>;</span><span class="ts-error-message" lang="en">Property 'side' does not exist on type 'Circle | Square'.</span></span></code></pre>
     </main>
   </body>
 </html>
