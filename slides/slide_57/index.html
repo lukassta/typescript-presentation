@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>57. Enum ar literalų sąjunga | TypeScript</title>
+    <title>57. Enum ar union of literals | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><code>enum</code> ar literalų sąjunga?</h1>
+      <h1><i>Enum</i> ar <i>union of literals</i>?</h1>
       <div class="columns">
         <div>
           <pre><code>enum Role {
@@ -18,21 +18,19 @@
 }
 
 let role: Role = Role.Admin;</code></pre>
-          <ul>
-            <li><code>enum</code> sukuria tikrą JavaScript objektą, kuris lieka sukompiliuotame kode</li>
-            <li>Vienas iš nedaugelio TypeScript dalykų, kurie nėra „tik tipai“</li>
-          </ul>
+            <code>enum</code> sukuria tikrą JavaScript objektą, kuris lieka sukompiliuotame kode
         </div>
         <div>
           <pre><code>type Status = "active" | "banned";
 
 let status: Status = "active";</code></pre>
-          <ul>
-            <li>Literalų sąjunga kompiliuojant išnyksta, lieka paprastos eilutės</li>
-            <li>Šiandien dažniau rekomenduojama: paprasčiau ir veikia su tipų šalinimu (pvz., Node.js)</li>
-          </ul>
+            <i>Union of literals</i> kompiliuojant išnyksta, jos vietoje lieka paprastos eilutės
         </div>
       </div>
+
+      <br><br>
+
+      <p>Šiais laikais dažniau rekomenduojama naudoti <i>union of literals</i>: paprasčiau apsirašo ir geriau veikia su tipų šalinimu (pvz., Node.js)</p>
     </main>
   </body>
 </html>
