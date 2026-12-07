@@ -3,20 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>52. Funkcijos | TypeScript</title>
+    <title>52. interface ar type | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Funkcijos</h1>
-      <p>Nurodykite parametrų ir grąžinamos reikšmės tipus. Iškvietimai tikrinami pagal juos.</p>
-      <pre><code>function area(width: number, height: number): number {
-  return width * height;
+      <h1><code>interface</code> ar <code>type</code>?</h1>
+      <pre><code>interface User {
+  name: string;
+  age: number;
 }
 
-<span class="ts-error-line"><span><span class="ts-error">area(5)</span>;</span><span class="ts-error-message" lang="en">Expected 2 arguments, but got 1.</span></span></code></pre>
-      <p class="fragment">Prisimenate, kaip paprastoje JavaScript <code>area(5)</code> grąžino <code>NaN</code>?</p>
+interface Admin extends User {   // interface galima praplėsti
+  role: string;
+}
+
+type Point = { x: number; y: number };
+type Id = number | string;       // type gali įvardyti bet kokį tipą</code></pre>
+      <ul>
+        <li>Abu aprašo objekto formą ir dažniausiai yra sukeičiami</li>
+        <li><code>type</code> gali būti ir jungtinis tipas, kortežas ar primityvas</li>
+        <li><code>interface</code> galima praplėsti su <code>extends</code></li>
+      </ul>
+      <p class="fragment">Praktikoje: pasirinkite vieną ir laikykitės komandos susitarimo.</p>
     </main>
   </body>
 </html>

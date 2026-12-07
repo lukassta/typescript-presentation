@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>46. Kortežai | TypeScript</title>
+    <title>46. Masyvai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><i>Tuples</i></h1>
-      <p>Fiksuoto ilgio masyvas, kuriame kiekviena pozicija turi savo tipą.</p>
-      <pre><code>let point: [number, number] = [10, 20];
-let person: [name: string, age: number] = ["Ada", 36];
+      <h1>Masyvai</h1>
+      <pre><code>const scores: number[] = [90, 85, 77];
+const names: Array&lt;string&gt; = ["Ada", "Linus"];   // tas pats, tik kita sintaksė
+const mixed = [1, "du", 3];                      // išvestas tipas: (string | number)[]
 
-<span class="ts-error-line"><span><span class="ts-error">person</span> = ["Ada", 36, true];</span><span class="ts-error-message" lang="en">Type '[string, number, boolean]' is not assignable to type '[name: string, age: number]'.</span></span></code></pre>
+<span class="ts-error-line"><span>scores.push(<span class="ts-error">"100"</span>);</span><span class="ts-error-message" lang="en">Argument of type 'string' is not assignable to parameter of type 'number'.</span></span></code></pre>
     </main>
   </body>
 </html>

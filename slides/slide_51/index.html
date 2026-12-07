@@ -3,22 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>51. Indeksų signatūros | TypeScript</title>
+    <title>51. Neprivalomos ir tik skaitomos savybės | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Indeksų signatūros</h1>
-      <p>Kai raktų iš anksto nežinome, bet žinome reikšmių tipą.</p>
-      <pre><code>const scores: { [name: string]: number } = {
-  Ada: 90,
-  Linus: 85,
+      <h1>Neprivalomos ir tik skaitomos savybės</h1>
+      <pre><code>let user: { readonly id: number; name: string; email?: string } = {
+  id: 1,
+  name: "Ada",              // email galima praleisti
 };
 
-scores.Grace = 77;        // gerai: bet koks raktas
-<span class="ts-error-line"><span><span class="ts-error">scores.Alan</span> = "puikiai";</span><span class="ts-error-message" lang="en">Type 'string' is not assignable to type 'number'.</span></span></code></pre>
-      <p class="fragment">Tas pats trumpiau: <code>Record&lt;string, number&gt;</code> (daugiau pagalbinių tipų skaidrėje).</p>
+user.name = "Ada Lovelace"; // gerai
+<span class="ts-error-line"><span>user.<span class="ts-error">id</span> = 2;</span><span class="ts-error-message" lang="en">Cannot assign to 'id' because it is a read-only property.</span></span></code></pre>
+      <ul>
+        <li><code>?</code>: savybės gali nebūti, jos tipas tampa <code>string | undefined</code></li>
+        <li><code>readonly</code>: sukūrus objektą, savybės keisti nebegalima</li>
+      </ul>
     </main>
   </body>
 </html>

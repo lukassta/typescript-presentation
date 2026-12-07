@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>49. Neprivalomos ir tik skaitomos savybės | TypeScript</title>
+    <title>49. Tuples: naudojimas su funkcijomis | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Neprivalomos ir tik skaitomos savybės</h1>
-      <pre><code>let user: { readonly id: number; name: string; email?: string } = {
-  id: 1,
-  name: "Ada",              // email galima praleisti
-};
+      <h1><i>Tuples</i>: naudojimas su funkcijomis</h1>
+      Ar kada norėjote iš funkcijos grąžinti du kintamuosius? <i>Tuples</i> leidžiai tai lengvai padaryti.
 
-user.name = "Ada Lovelace"; // gerai
-<span class="ts-error-line"><span>user.<span class="ts-error">id</span> = 2;</span><span class="ts-error-message" lang="en">Cannot assign to 'id' because it is a read-only property.</span></span></code></pre>
-      <ul>
-        <li><code>?</code>: savybės gali nebūti, jos tipas tampa <code>string | undefined</code></li>
-        <li><code>readonly</code>: sukūrus objektą, savybės keisti nebegalima</li>
-      </ul>
+      <br><br>
+
+      <pre><code>function divide(a: number, b: number): [quotient: number, remainder: number] {
+  return [Math.floor(a / b), a % b];
+}
+
+const [quotient, remainder] = divide(17, 5);
+ console.log(remainder);   // 2</code></pre>
+      <p class="fragment">Išskaidymas (<i>destructuring</i>) išsaugo tipus: <code>quotient</code> ir <code>remainder</code> abu yra <code>number</code>.</p>
     </main>
   </body>
 </html>

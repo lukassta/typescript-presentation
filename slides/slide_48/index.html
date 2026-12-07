@@ -3,19 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>48. Objektų tipai | TypeScript</title>
+    <title>48. Kortežai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Objektų tipai</h1>
-      <p>Objekto forma aprašoma tiesiai tipe: kokios savybės ir kokių tipų.</p>
-      <pre><code>let user: { name: string; age: number } = { name: "Ada", age: 36 };
+      <h1><i>Tuples</i></h1>
+      <p>Fiksuoto ilgio masyvas, kuriame kiekviena pozicija turi savo tipą.</p>
+      <pre><code>let point: [number, number] = [10, 20];
+let person: [name: string, age: number] = ["Ada", 36];
 
-user.age = 37;                    // gerai
-<span class="ts-error-line"><span>user.<span class="ts-error">email</span> = "ada@example.com";</span><span class="ts-error-message" lang="en">Property 'email' does not exist on type '{ name: string; age: number; }'.</span></span></code></pre>
-      <p class="fragment">Prisimenate <code>user.nmae</code>, kuris JavaScript tyliai grąžino <code>undefined</code>? Čia tai būtų klaida.</p>
+<span class="ts-error-line"><span><span class="ts-error">person</span> = ["Ada", 36, true];</span><span class="ts-error-message" lang="en">Type '[string, number, boolean]' is not assignable to type '[name: string, age: number]'.</span></span></code></pre>
     </main>
   </body>
 </html>

@@ -3,30 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>50. interface ar type | TypeScript</title>
+    <title>50. Objektų tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><code>interface</code> ar <code>type</code>?</h1>
-      <pre><code>interface User {
-  name: string;
-  age: number;
-}
+      <h1>Objektų tipai</h1>
+      <p>Objekto forma aprašoma tiesiai tipe: kokios savybės ir kokių tipų.</p>
+      <pre><code>let user: { name: string; age: number } = { name: "Ada", age: 36 };
 
-interface Admin extends User {   // interface galima praplėsti
-  role: string;
-}
-
-type Point = { x: number; y: number };
-type Id = number | string;       // type gali įvardyti bet kokį tipą</code></pre>
-      <ul>
-        <li>Abu aprašo objekto formą ir dažniausiai yra sukeičiami</li>
-        <li><code>type</code> gali būti ir jungtinis tipas, kortežas ar primityvas</li>
-        <li><code>interface</code> galima praplėsti su <code>extends</code></li>
-      </ul>
-      <p class="fragment">Praktikoje: pasirinkite vieną ir laikykitės komandos susitarimo.</p>
+user.age = 37;                    // gerai
+<span class="ts-error-line"><span>user.<span class="ts-error">email</span> = "ada@example.com";</span><span class="ts-error-message" lang="en">Property 'email' does not exist on type '{ name: string; age: number; }'.</span></span></code></pre>
+      <p class="fragment">Prisimenate <code>user.nmae</code>, kuris JavaScript tyliai grąžino <code>undefined</code>? Čia tai būtų klaida.</p>
     </main>
   </body>
 </html>
