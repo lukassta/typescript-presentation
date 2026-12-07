@@ -547,11 +547,17 @@ dd {
   font-weight: bold;
 }
 
+/* Slide counter (added by nav.js): pinned to the bottom-right corner of the
+   window, so it takes no space and can't push a full slide into scrolling. */
 footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
   padding: 0.4rem 1.5rem;
   color: var(--muted);
   font-size: 0.65rem;
   text-align: right;
+  pointer-events: none;
 }
 
 footer p {
