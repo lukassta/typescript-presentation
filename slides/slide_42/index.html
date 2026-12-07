@@ -10,12 +10,8 @@
   <body class="part-ts">
     <main>
       <h1><i>Special types</i></h1>
-      <pre><code>let anything: any = 4;
-anything.foo.bar();       // jokios klaidos: any išjungia tikrinimą
-
-let input: unknown = JSON.parse("{}");
-<span class="ts-error-line"><span><span class="ts-error">input</span>.toUpperCase();</span><span class="ts-error-message" lang="en">'input' is of type 'unknown'.</span>
-      </span></code></pre>
+      <pre><code>let value: any = 4;
+value.toUpperCase()();       // jokios klaidos: any išjungia tikrinimą</code></pre>
 
       <code>any</code>: tipavimas išjungiamas (tipas gali būti bet kas, todėl jo praktiškai nėra)
 
@@ -23,6 +19,12 @@ let input: unknown = JSON.parse("{}");
 
       <pre><code>let value: unknown = "labas";
 
+<span class="ts-error-line">
+  <span><span class="ts-error">value</span>.toUpperCase();</span>
+  <span class="ts-error-message" lang="en">
+    'value' is of type 'unknown'.
+  </span>
+</span>
 if (typeof value === "string") {
   value.toUpperCase(); // gerai: patikrinus value jau yra string
 }</code></pre>
