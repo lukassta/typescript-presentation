@@ -3,27 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>43. Funkcijos: neprivalomi ir numatytieji parametrai | TypeScript</title>
+    <title>43. Funkcijos optional ir default parametrai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Funkcijos: neprivalomi ir numatytieji parametrai</h1>
+      <h1>Funkcijos <i>optional</i> ir <i>default</i> parametrai</h1>
+          <p>Po parametro parašytas <code>=</code> žymi <i>default</i> parametrą, jeigu nepateikiamas argumentas šiam parametrui jis įgauną rikšmę, kuri parašyta po <code>=</code> ženklo.</p>
+          <p><code>?</code> žymi <i>optional</i> parametrą, kurio galima nepateikti, kai kvieti funkciją.</p>
       <pre><code>function greet(name: string, greeting = "Labas", punctuation?: string): void {
   console.log(`${greeting}, ${name}${punctuation ?? "!"}`);
 }
 
 greet("Ada");                 // Labas, Ada!
 greet("Ada", "Sveika", "?");  // Sveika, Ada?
-
-// funkcijos tipas
-const multiply: (a: number, b: number) =&gt; number = (a, b) =&gt; a * b;</code></pre>
-      <ul>
-        <li>Numatytoji reikšmė (<code>greeting = "Labas"</code>) pati nustato parametro tipą</li>
-        <li><code>?</code> žymi neprivalomą parametrą</li>
-        <li><code>void</code>: funkcija negrąžina nieko naudingo</li>
-      </ul>
     </main>
   </body>
 </html>

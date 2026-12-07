@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>42. Funkcijos | TypeScript</title>
+    <title>42. Funkcijų tipavimas | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Funkcijos</h1>
-      <p>Nurodykite parametrų ir grąžinamos reikšmės tipus. Iškvietimai tikrinami pagal juos.</p>
+      <h1>Funkcijų tipavimas</h1>
+      <p>Tipuojant funkcijas reikia nurodyti parametrų ir grąžinamos reikšmės tipus.</p>
       <pre><code>function area(width: number, height: number): number {
   return width * height;
 }
 
-<span class="ts-error-line"><span><span class="ts-error">area(5)</span>;</span><span class="ts-error-message" lang="en">Expected 2 arguments, but got 1.</span></span></code></pre>
-      <p class="fragment">Prisimenate, kaip paprastoje JavaScript <code>area(5)</code> grąžino <code>NaN</code>?</p>
+<span class="ts-error-line"><span><span class="ts-error">area(5)</span>;</span><span class="ts-error-message" lang="en">Expected 2 arguments, but got 1.</span></span><span class="ts-error-line"><span>area(<span class="ts-error">"5"</span>, 3);</span><span class="ts-error-message" lang="en">Argument of type 'string' is not assignable to parameter of type 'number'.</span></span>area(5, 3);    // gerai: 15</code></pre>
+      <p class="fragment">Pamenta, kaip paprastoje JavaScript programoje <code>area(5)</code> grąžino <code>NaN</code>?</p>
     </main>
   </body>
 </html>
