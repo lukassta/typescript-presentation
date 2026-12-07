@@ -11,12 +11,12 @@
   <body class="part-js">
     <main class="demo">
       <figure class="playground">
-        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[1, 2, 3] + [4, 5, 6]</textarea>
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">[10, 1, 2].sort()</textarea>
         <div class="result fragment">
           <output aria-live="polite"></output>
           <span class="why">
-            <button type="button" class="why-trigger" aria-describedby="why-33" aria-label="Paaiškinimas">?</button>
-            <span class="why-text" role="tooltip" id="why-33">Masyvai virsta eilutėmis <code>"1,2,3"</code> ir <code>"4,5,6"</code>, kurios tada sujungiamos.</span>
+            <button type="button" class="why-trigger" aria-describedby="why-32" aria-label="Paaiškinimas">?</button>
+            <span class="why-text" role="tooltip" id="why-32"><code>sort()</code> pagal nutylėjimą lygina kaip eilutes, o <code>"10"</code> eina prieš <code>"2"</code>. Naudokite <code>sort((a, b) =&gt; a - b)</code>.</span>
           </span>
         </div>
       </figure>

@@ -12,52 +12,32 @@
     <main class="demo">
       <div class="examples">
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null &gt; 0</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0 == ""</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-16" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-16"><code>&gt;</code> paverčia <code>null</code> į 0, o 0 nėra daugiau už 0.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-13" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-13"><code>==</code> pirmiausia konvertuoja abi puses: <code>""</code> tampa 0.</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null &gt;= 0</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">0 == "0"</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-17" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-17"><code>&gt;=</code> irgi paverčia <code>null</code> į 0, o 0 yra daugiau arba lygu 0. Kol kas logiška…</span>
+              <button type="button" class="why-trigger" aria-describedby="why-14" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-14"><code>"0"</code> irgi tampa 0. Kol kas viskas nuoseklu…</span>
             </span>
           </div>
         </figure>
         <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null == 0</textarea>
+          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">"" == "0"</textarea>
           <div class="result fragment">
             <output aria-live="polite"></output>
             <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-18" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-18">Bet <code>==</code> <code>null</code> nekonvertuoja: <code>null</code> yra <code>==</code> tik <code>null</code> ir <code>undefined</code>. Taigi „daugiau arba lygu“, bet ne „lygu“.</span>
-            </span>
-          </div>
-        </figure>
-        <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null &lt;= 0</textarea>
-          <div class="result fragment">
-            <output aria-live="polite"></output>
-            <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-19" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-19"><code>&lt;=</code> vėl paverčia <code>null</code> į 0. Dabar „mažiau arba lygu“, bet vis dar ne „lygu“.</span>
-            </span>
-          </div>
-        </figure>
-        <figure class="playground">
-          <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">null &lt; 0</textarea>
-          <div class="result fragment">
-            <output aria-live="polite"></output>
-            <span class="why">
-              <button type="button" class="why-trigger" aria-describedby="why-20" aria-label="Paaiškinimas">?</button>
-              <span class="why-text" role="tooltip" id="why-20">0 nėra mažiau už 0. Taigi <code>null</code> nėra nei daugiau, nei mažiau, nei lygu 0, bet yra ir „daugiau arba lygu“, ir „mažiau arba lygu“.</span>
+              <button type="button" class="why-trigger" aria-describedby="why-15" aria-label="Paaiškinimas">?</button>
+              <span class="why-text" role="tooltip" id="why-15">Dvi eilutės lyginamos kaip eilutės, be konvertavimo. Taigi <code>==</code> net nėra tranzityvus.</span>
             </span>
           </div>
         </figure>

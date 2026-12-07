@@ -3,18 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>33. Kodėl JS tiesiog nenaudojome tipų? | TypeScript</title>
+    <title>33. Modernus JS vis dar… JS | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
+    <script src="../shared/editor.js" defer></script>
   </head>
   <body class="part-js">
     <main>
-      <h1>Kodėl JS tiesiog nenaudojome tipų?</h1>
-      <p>Dešimtojo dešimtmečio pabaigoje ir 2000-aisiais „tipai“ dažniausiai reiškė - <i>boilerplate</i></p>
-      <pre><code>ArrayList&lt;String&gt; names = new ArrayList&lt;String&gt;();
-Map&lt;String, List&lt;Integer&gt;&gt; scores = new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
-      <p>Tuo metu statiniai tipai (Java, C++) labiau atrodė kaip ceremonija: daug rašymo, lėtas kompiliavimas. Maždaug tuo metu išpopuliarėjo dinaminės kalbos: Perl, PHP, Python, Ruby, JavaScript, nes jos bandė išvengti šios (<i>boilerplate</i>) problemos.</p>
-      <p>Programuotojai džiaugėsi, kad reikia rašyti <em>mažiau</em> kodo, bet toliau programuojant iškilo problemų...</p>
+      <h1>Modernus JS vis dar… JS</h1>
+      <p>Ką tai grąžins?</p>
+      <figure class="playground">
+        <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">const getAge = async () =&gt; 41;
+getAge() + 1</textarea>
+        <output class="fragment" aria-live="polite"></output>
+      </figure>
+      <p class="explain fragment"><code>async</code> funkcijos grąžina pažadą (<i>Promise</i>). Pamirškite <code>await</code> ir pridėsite 1 prie pažado.</p>
+      <p class="fragment">Rašybos klaidos, trūkstami duomenys, pamiršti argumentai, pamirštas <code>await</code>. Sužinosite tik produkcinėje aplinkoje.</p>
     </main>
   </body>
 </html>
