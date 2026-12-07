@@ -3,30 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>52. interface ar type | TypeScript</title>
+    <title>52. Objekto index signatures | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1><code>interface</code> ar <code>type</code>?</h1>
-      <pre><code>interface User {
-  name: string;
-  age: number;
+      <h1>Objekto <i>index signatures</i></h1>
+      <p>Galima naudoti <i>index signatures</i>, kai nežinom kokie bus objeto savybių raktai, bet žinom savybių tipus.</p>
+      <pre><code> type Scores = {
+  [name: string]: number
 }
 
-interface Admin extends User {   // interface galima praplėsti
-  role: string;
-}
+const scores: Scores = {
+  Ada: 90,
+  Linus: 85,
+};
 
-type Point = { x: number; y: number };
-type Id = number | string;       // type gali įvardyti bet kokį tipą</code></pre>
-      <ul>
-        <li>Abu aprašo objekto formą ir dažniausiai yra sukeičiami</li>
-        <li><code>type</code> gali būti ir jungtinis tipas, kortežas ar primityvas</li>
-        <li><code>interface</code> galima praplėsti su <code>extends</code></li>
-      </ul>
-      <p class="fragment">Praktikoje: pasirinkite vieną ir laikykitės komandos susitarimo.</p>
+scores.Grace = 77;
+<span class="ts-error-line"><span><span class="ts-error">scores.Alan</span> = "puikiai";</span><span class="ts-error-message" lang="en">Type 'string' is not assignable to type 'number'.</span></span></code></pre>
     </main>
   </body>
 </html>

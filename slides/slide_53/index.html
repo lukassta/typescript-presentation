@@ -3,25 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>53. Objekto index signatures | TypeScript</title>
+    <title>53. Union type | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Objekto <i>index signatures</i></h1>
-      <p>Galima naudoti <i>index signatures</i>, kai nežinom kokie bus objeto savybių raktai, bet žinom savybių tipus.</p>
-      <pre><code> type Scores = {
-  [name: string]: number
-}
+      <h1><i>Union type</i></h1>
+      <p>Tipas1 ARBA Tipas2. Labai naudingas funkcionalumas, kai vienas kintamasis gali tūrėti kelių skirtingų tipų reikšmes (iš pradžių glai atrodyti, jog tiesiog reikia naudoti <code>any</code>).</p>
+      <pre><code>let id: number | string;
 
-const scores: Scores = {
-  Ada: 90,
-  Linus: 85,
-};
-
-scores.Grace = 77;
-<span class="ts-error-line"><span><span class="ts-error">scores.Alan</span> = "puikiai";</span><span class="ts-error-message" lang="en">Type 'string' is not assignable to type 'number'.</span></span></code></pre>
+id = 42;
+id = "ab-1";
+<span class="ts-error-line"><span><span class="ts-error">id</span> = true;</span><span class="ts-error-message" lang="en">Type 'boolean' is not assignable to type 'string | number'.</span></span></code></pre>
+      <p class="fragment">Kol nepatikrini, kuris kitamojo specifinis tipas iš <i>union</i>, gali naudoti tik kintamojo savybes, kurios yra bendros abiems tipams.</p>
     </main>
   </body>
 </html>
