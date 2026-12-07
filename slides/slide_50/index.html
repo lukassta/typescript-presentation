@@ -11,11 +11,14 @@
     <main>
       <h1>Objektų tipai</h1>
       <p>Objekto forma aprašoma tiesiai tipe: kokios savybės ir kokių tipų.</p>
-      <pre><code>let user: { name: string; age: number } = { name: "Ada", age: 36 };
+      <pre><code>type User = {
+  name: string;
+  age: number;
+}
+let user: User = { name: "Ada", age: 36 };
 
-user.age = 37;                    // gerai
-<span class="ts-error-line"><span>user.<span class="ts-error">email</span> = "ada@example.com";</span><span class="ts-error-message" lang="en">Property 'email' does not exist on type '{ name: string; age: number; }'.</span></span></code></pre>
-      <p class="fragment">Prisimenate <code>user.nmae</code>, kuris JavaScript tyliai grąžino <code>undefined</code>? Čia tai būtų klaida.</p>
+<span class="ts-error-line"><span>user.<span class="ts-error">nmae</span> = "Bob";</span><span class="ts-error-message" lang="en">Property 'nmae' does not exist on type 'User'.</span></span>user.name = "Bob";</code></pre>
+      <p class="fragment">Pamenat <code>user.nmae</code>, kuris JavaScript nutylėdamas klaidą grąžino <code>undefined</code>? Čia tai būtų klaida.</p>
     </main>
   </body>
 </html>

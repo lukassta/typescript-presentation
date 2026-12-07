@@ -3,24 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>51. Neprivalomos ir tik skaitomos savybės | TypeScript</title>
+    <title>51. Optional ir readonly savybės | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Neprivalomos ir tik skaitomos savybės</h1>
-      <pre><code>let user: { readonly id: number; name: string; email?: string } = {
-  id: 1,
-  name: "Ada",              // email galima praleisti
-};
+      <h1><i>Optional</i> ir <i>readonly</i> savybės</h1>
+      <p><code>?</code> žymimos <i>optional</i> savybės, jų gali ir nebūti, jos tipas tampa <code>string | undefined</code>.</p>
+      <p><code>readonly</code>: savybės, kurių objekto sukūrimo keisti nebegalima.</p>
+      <pre><code>type User = {
+  readonly id: number;
+  name: string;
+  email?: string;
+}
 
-user.name = "Ada Lovelace"; // gerai
+let user: User = { id: 1, name: "Ada"};
+
+user.email = "ada@gmail.com"
 <span class="ts-error-line"><span>user.<span class="ts-error">id</span> = 2;</span><span class="ts-error-message" lang="en">Cannot assign to 'id' because it is a read-only property.</span></span></code></pre>
-      <ul>
-        <li><code>?</code>: savybės gali nebūti, jos tipas tampa <code>string | undefined</code></li>
-        <li><code>readonly</code>: sukūrus objektą, savybės keisti nebegalima</li>
-      </ul>
     </main>
   </body>
 </html>
