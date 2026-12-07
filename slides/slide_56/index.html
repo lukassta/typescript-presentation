@@ -3,21 +3,28 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>56. Literalų tipai | TypeScript</title>
+    <title>56. Type literals | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Literalų tipai</h1>
-      <p>Tipas gali būti ir konkreti reikšmė. Sujungus kelias, gaunamas leistinų reikšmių sąrašas.</p>
-      <pre><code>type Direction = "left" | "right";
+      <h1><i>Type literals</i></h1>
+      <p><i>Type literal</i> yra konkreti reikšmė.</p>
+      <pre><code>type grootSays = "I am Groot";
 
-function move(direction: Direction) { /* ... */ }
+grootSays = "I am Groot";
+<span class="ts-error-line"><span>grootSays = <span class="ts-error">"Hi"</span>;</span><span class="ts-error-message" lang="en">Argument of type '"Hi"' is not assignable to parameter of type 'grootSays'.</span></span></code></pre>
 
-move("left");
-<span class="ts-error-line"><span>move(<span class="ts-error">"up"</span>);</span><span class="ts-error-message" lang="en">Argument of type '"up"' is not assignable to parameter of type 'Direction'.</span></span></code></pre>
-      <p class="fragment"><small>Ši prezentacija irgi priima tik <code>"left" | "right"</code>.</small></p>
+</code></pre>
+
+      <p>Panaudojus <i>union of literals</i>, gaunamas leistinų reikšmių sąrašas.</p>
+      <pre><code>type danishGrade = -3 | 0 | 2 | 4 | 7 | 10 | 12;
+
+function gradeWork(direction: danishGrade) { /* ... */ }
+
+gradeWork(10);
+<span class="ts-error-line"><span>gradeWork(<span class="ts-error">9</span>);</span><span class="ts-error-message" lang="en">Argument of type '9' is not assignable to parameter of type 'danishGrade'.</span></span></code></pre>
     </main>
   </body>
 </html>
