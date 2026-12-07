@@ -358,14 +358,23 @@ dd {
   width: max-content;
   max-width: min(50rem, 100%);
   padding: 0.7rem 1rem;
+  /* Outline + shadow keep it readable when it opens over a dark code box. */
+  border: 2px solid var(--muted);
   border-radius: 8px;
+  box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.35);
   background: var(--fg);
   color: var(--bg);
   font-size: 1rem;
   font-weight: normal;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.15s;
+  /* Fully removed while hidden: an invisible tooltip below a result near the
+     bottom of the slide would otherwise make the page scroll. */
+  display: none;
+}
+
+/* Not enough room below the result: open upwards (set by editor.js). */
+.why-text.above {
+  top: auto;
+  bottom: calc(100% + 0.6rem);
 }
 
 /* In the two-column layout the "?" is on the right, so open leftwards. */
@@ -381,8 +390,7 @@ dd {
 
 .why:hover .why-text,
 .why-trigger:focus-visible + .why-text {
-  visibility: visible;
-  opacity: 1;
+  display: block;
 }
 
 .why:hover .why-trigger,

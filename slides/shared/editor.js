@@ -195,4 +195,20 @@
   window.addEventListener("resize", () => {
     document.querySelectorAll(".playground textarea").forEach(autosize);
   });
+
+  // Explanation tooltips open below the "?"; if that would run off the bottom
+  // of the window, open them above instead (see .why-text.above in style.css).
+  for (const why of document.querySelectorAll(".why")) {
+    const tip = why.querySelector(".why-text");
+    if (!tip) continue;
+    const place = () => {
+      tip.classList.remove("above");
+      // The tooltip is shown by :hover / :focus-visible, so it can be measured now.
+      if (tip.getBoundingClientRect().bottom > window.innerHeight - 8) {
+        tip.classList.add("above");
+      }
+    };
+    why.addEventListener("mouseenter", place);
+    why.addEventListener("focusin", place);
+  }
 })();
