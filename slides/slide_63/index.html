@@ -3,32 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>63. TS yra kompiliatorius | TypeScript</title>
+    <title>63. Pagalbiniai tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>TypeScript yra kompiliatorius</h1>
-      <p><code>tsc</code> patikrina tipus ir sugeneruoja paprastą JavaScript. Naršyklė tipų niekada nemato.</p>
-      <div class="columns">
-        <figure>
-          <figcaption>hello.ts</figcaption>
-          <pre><code>function add(a: number, b: number): number {
-  return a + b;
+      <h1>Pagalbiniai tipai (<i>utility types</i>)</h1>
+      <p>Įmontuoti bendriniai tipai, kurie iš vieno tipo padaro kitą.</p>
+      <pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
 }
 
-<span class="ts-error-line"><span>add(1, <span class="ts-error">"2"</span>);</span><span class="ts-error-message" lang="en">Argument of type 'string' is not assignable to parameter of type 'number'.</span></span></code></pre>
-        </figure>
-        <figure class="fragment">
-          <figcaption>hello.js</figcaption>
-          <pre><code>function add(a, b) {
-  return a + b;
-}
+type UserUpdate = Partial&lt;User&gt;;               // visos savybės neprivalomos
+type UserPreview = Pick&lt;User, "id" | "name"&gt;;  // tik id ir name
+type NewUser = Omit&lt;User, "id"&gt;;               // viskas, išskyrus id
+type FrozenUser = Readonly&lt;User&gt;;              // nieko negalima keisti
+type Scores = Record&lt;string, number&gt;;          // raktas → reikšmė
 
-add(1, "2");</code></pre>
-        </figure>
-      </div>
+<span class="ts-error-line"><span>const preview: UserPreview = { id: 1, name: "Ada", <span class="ts-error">email</span>: "ada@example.com" };</span><span class="ts-error-message" lang="en">Object literal may only specify known properties, and 'email' does not exist in type 'UserPreview'.</span></span></code></pre>
     </main>
   </body>
 </html>

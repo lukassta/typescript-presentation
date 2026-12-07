@@ -3,27 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>62. Pagalbiniai tipai | TypeScript</title>
+    <title>62. Bendriniai tipai su apribojimais | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Pagalbiniai tipai (<i>utility types</i>)</h1>
-      <p>Įmontuoti bendriniai tipai, kurie iš vieno tipo padaro kitą.</p>
-      <pre><code>interface User {
-  id: number;
-  name: string;
-  email: string;
+      <h1>Bendriniai tipai su apribojimais</h1>
+      <p><code>extends</code> apriboja, kuo gali būti <code>T</code>.</p>
+      <pre><code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+  return a.length &gt;= b.length ? a : b;
 }
 
-type UserUpdate = Partial&lt;User&gt;;               // visos savybės neprivalomos
-type UserPreview = Pick&lt;User, "id" | "name"&gt;;  // tik id ir name
-type NewUser = Omit&lt;User, "id"&gt;;               // viskas, išskyrus id
-type FrozenUser = Readonly&lt;User&gt;;              // nieko negalima keisti
-type Scores = Record&lt;string, number&gt;;          // raktas → reikšmė
-
-<span class="ts-error-line"><span>const preview: UserPreview = { id: 1, name: "Ada", <span class="ts-error">email</span>: "ada@example.com" };</span><span class="ts-error-message" lang="en">Object literal may only specify known properties, and 'email' does not exist in type 'UserPreview'.</span></span></code></pre>
+longest("labas", "hi");     // gerai: eilutės turi ilgį
+longest([1, 2], [3]);       // gerai: masyvai irgi
+<span class="ts-error-line"><span>longest(<span class="ts-error">10</span>, 20);</span><span class="ts-error-message" lang="en">Argument of type 'number' is not assignable to parameter of type '{ length: number; }'.</span></span></code></pre>
     </main>
   </body>
 </html>

@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>59. Susiaurinimas: išskiriamosios sąjungos | TypeScript</title>
+    <title>59. Tipų susiaurinimas | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Susiaurinimas: išskiriamosios sąjungos</h1>
-      <p>Bendra savybė su skirtingomis reikšmėmis pasako, kuris tai variantas.</p>
-      <pre><code>type Shape =
-  | { kind: "circle"; radius: number }
-  | { kind: "square"; side: number };
-
-function area(shape: Shape) {
-  if (shape.kind === "circle") {
-    return Math.PI * shape.radius ** 2;   // čia shape yra apskritimas
+      <h1>Tipų susiaurinimas</h1>
+      <p>Po patikrinimo TypeScript žino, kuris iš jungtinio tipo variantų čia yra.</p>
+      <pre><code>function formatId(id: number | string) {
+  if (typeof id === "number") {
+    return id.toFixed(0);     // čia id yra number
   }
-  return shape.side ** 2;                  // čia shape yra kvadratas
-}</code></pre>
+  return id.toUpperCase();    // čia id yra string
+}
+
+formatId(42);       // "42"
+formatId("ab-1");   // "AB-1"</code></pre>
+      <p class="fragment">Susiaurina <code>typeof</code>, <code>instanceof</code>, <code>in</code>, palyginimai ir <code>if (x)</code> patikrinimai.</p>
     </main>
   </body>
 </html>
