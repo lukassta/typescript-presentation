@@ -12,18 +12,14 @@
     <main class="demo">
       <figure class="playground">
         <textarea class="code" spellcheck="false" autocomplete="off" aria-label="JavaScript kodas">function returnNotDefinedVal() {
-  if (false) {
-    var greeting = "labas";
-  }
+  if (false) { var greeting = "labas"; }
   return greeting;
 }
 
 try {
   returnNotDefinedVal()
   "No error"
-} catch (error) {
-  error
-}</textarea>
+} catch (error) { error }</textarea>
         <div class="result fragment">
           <output aria-live="polite"></output>
           <span class="why">
