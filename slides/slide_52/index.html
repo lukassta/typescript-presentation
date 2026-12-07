@@ -3,32 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>52. TS yra kompiliatorius | TypeScript</title>
+    <title>52. Funkcijos | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>TypeScript yra kompiliatorius</h1>
-      <p><code>tsc</code> patikrina tipus ir sugeneruoja paprastą JavaScript. Naršyklė tipų niekada nemato.</p>
-      <div class="columns">
-        <figure>
-          <figcaption>hello.ts</figcaption>
-          <pre><code>function add(a: number, b: number): number {
-  return a + b;
+      <h1>Funkcijos</h1>
+      <p>Nurodykite parametrų ir grąžinamos reikšmės tipus. Iškvietimai tikrinami pagal juos.</p>
+      <pre><code>function area(width: number, height: number): number {
+  return width * height;
 }
 
-<span class="ts-error-line"><span>add(1, <span class="ts-error">"2"</span>);</span><span class="ts-error-message" lang="en">Argument of type 'string' is not assignable to parameter of type 'number'.</span></span></code></pre>
-        </figure>
-        <figure class="fragment">
-          <figcaption>hello.js</figcaption>
-          <pre><code>function add(a, b) {
-  return a + b;
-}
-
-add(1, "2");</code></pre>
-        </figure>
-      </div>
+<span class="ts-error-line"><span><span class="ts-error">area(5)</span>;</span><span class="ts-error-message" lang="en">Expected 2 arguments, but got 1.</span></span></code></pre>
+      <p class="fragment">Prisimenate, kaip paprastoje JavaScript <code>area(5)</code> grąžino <code>NaN</code>?</p>
     </main>
   </body>
 </html>

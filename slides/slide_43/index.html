@@ -3,21 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>43. Konkrečių reikšmių jungtiniai tipai | TypeScript</title>
+    <title>43. Special types | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Konkrečių reikšmių jungtiniai tipai</h1>
-      <p>Jungtinis tipas gali išvardyti ir konkrečias leidžiamas reikšmes.</p>
-      <pre><code>type Direction = "left" | "right";
+      <h1><i>Special types</i></h1>
+      <pre><code>function log(message: string): void {
+  console.log(message);
+}</code></pre>
 
-function move(direction: Direction) { /* ... */ }
+      <code>void</code>: funkcija nieko negrąžina
 
-move("left");
-<span class="ts-error-line"><span>move(<span class="ts-error">"up"</span>);</span><span class="ts-error-message" lang="en">Argument of type '"up"' is not assignable to parameter of type 'Direction'.</span></span></code></pre>
-      <p class="fragment"><small>Ši prezentacija irgi priima tik <code>"left" | "right"</code>.</small></p>
+      <br><br><br>
+
+      <pre><code>function fail(message: string): never {
+  while (true) {
+  }
+}</code></pre>
+
+      <code>never</code>: funkcija niekada nesibaigia
     </main>
   </body>
 </html>

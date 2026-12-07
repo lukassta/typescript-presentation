@@ -3,23 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>42. Jungtiniai tipai | TypeScript</title>
+    <title>42. Special types | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Jungtiniai tipai</h1>
-      <p>„Tas ARBA anas“. Kartu su <code>typeof</code> patikrinimu TypeScript pati susiaurina tipą.</p>
-      <pre><code>function formatId(id: number | string) {
-  if (typeof id === "number") {
-    return id.toFixed(0);     // čia id yra number
-  }
-  return id.toUpperCase();    // čia id yra string
-}
+      <h1><i>Special types</i></h1>
+      <pre><code>let anything: any = 4;
+anything.foo.bar();       // jokios klaidos: any išjungia tikrinimą
 
-formatId(42);       // "42"
-formatId("ab-1");   // "AB-1"</code></pre>
+let input: unknown = JSON.parse("{}");
+<span class="ts-error-line"><span><span class="ts-error">input</span>.toUpperCase();</span><span class="ts-error-message" lang="en">'input' is of type 'unknown'.</span>
+      </span></code></pre>
+
+      <code>any</code>: tipavimas išjungiamas (tipas gali būti bet kas, todėl jo praktiškai nėra)
+
+      <br><br>
+
+      <pre><code>let value: unknown = "labas";
+
+if (typeof value === "string") {
+  value.toUpperCase(); // gerai: patikrinus value jau yra string
+}</code></pre>
+      <code>unknown</code>: saugus <code>any</code>, prieš naudojant būtina patikrinti tipą
     </main>
   </body>
 </html>

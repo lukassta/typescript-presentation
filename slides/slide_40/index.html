@@ -3,24 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>40. Aiškūs tipai | TypeScript</title>
+    <title>40. Primityvieji tipai | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Aiškiai nurodyti tipai</h1>
-      <p>Tipas rašomas po dvitaškio. Kompiliatorius priverčia jo laikytis.</p>
+      <h1><i>Primitive types</i></h1>
+      <p>Paprasti tipai, kurie egzistuoja daugely kalbų.</p>
+      <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>bigint</code>, <code>symbol</code>
+      <br>
+      <br>
+      <br>
       <pre><code>let age: number = 25;
 let name: string = "Ada";
 let isAdmin: boolean = false;
 
 <span class="ts-error-line"><span><span class="ts-error">age</span> = "dvidešimt šeši";</span><span class="ts-error-message" lang="en">Type 'string' is not assignable to type 'number'.</span></span></code></pre>
-      <ul>
-        <li>Primityvieji tipai: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code></li>
-        <li><code>any</code>: „patikėk manimi“, išjungia tikrinimą. Venkite.</li>
-        <li><code>unknown</code>: „dar nežinau“, prieš naudojant būtina patikrinti</li>
-      </ul>
     </main>
   </body>
 </html>

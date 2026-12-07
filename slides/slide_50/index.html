@@ -3,21 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>50. Bendriniai tipai | TypeScript</title>
+    <title>50. interface ar type | TypeScript</title>
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../shared/nav.js" defer></script>
   </head>
   <body class="part-ts">
     <main>
-      <h1>Bendriniai tipai (<i>generics</i>)</h1>
-      <p>Tipai su parametrais: parašote vieną kartą, o tipai išlieka, kad ir kas būtų perduota.</p>
-      <pre><code>function first&lt;T&gt;(items: T[]): T | undefined {
-  return items[0];
+      <h1><code>interface</code> ar <code>type</code>?</h1>
+      <pre><code>interface User {
+  name: string;
+  age: number;
 }
 
-const n = first([1, 2, 3]);        // number | undefined
-const s = first(["a", "b"]);       // string | undefined</code></pre>
-      <p class="fragment">Bendrinius tipus jau naudojate: <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>.</p>
+interface Admin extends User {   // interface galima praplėsti
+  role: string;
+}
+
+type Point = { x: number; y: number };
+type Id = number | string;       // type gali įvardyti bet kokį tipą</code></pre>
+      <ul>
+        <li>Abu aprašo objekto formą ir dažniausiai yra sukeičiami</li>
+        <li><code>type</code> gali būti ir jungtinis tipas, kortežas ar primityvas</li>
+        <li><code>interface</code> galima praplėsti su <code>extends</code></li>
+      </ul>
+      <p class="fragment">Praktikoje: pasirinkite vieną ir laikykitės komandos susitarimo.</p>
     </main>
   </body>
 </html>

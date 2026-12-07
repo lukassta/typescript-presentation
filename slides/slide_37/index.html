@@ -22,16 +22,16 @@
           </div>
         </figure>
         <div>
-          <ul>
-            <li> TypeScript (beveik visada) priims JavaScript kodą </li>
-            <li>TypeScript prideda tipus, o kompiliuojant juos vėl pašalina</li>
-            <li class="fragment">Pereiti galima palaipsniui: pervadinkite <code>.js</code> į <code>.ts</code> ir pridėkite tipus ten, kur jų reikia</li>
-          </ul>
-          <pre><code>// JavaScript
-function greet(name) { return "Labas, " + name; }
-
-// TypeScript: tas pats, tik su viena anotacija
-function greet(name: string) { return "Labas, " + name; }</code></pre>
+          TypeScript (beveik visada) priims JavaScript kodą, tad JS kodą galima palaipsniui pakeisti į TS kodą.
+          <pre><code>// greet.ts
+function greet(name: string): string {
+  return "Labas, " + name;
+}</code></pre>
+          <pre><code>// greet.js sukompiliuotas iš greet.ts
+function greet(name) {
+  return "Labas, " + name;
+}
+</code></pre>
         </div>
       </div>
     </main>
